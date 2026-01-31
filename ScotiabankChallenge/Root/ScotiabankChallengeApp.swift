@@ -11,7 +11,7 @@ import SwiftUI
 struct ScotiabankChallengeApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TransactionListView()
         }
     }
 }
