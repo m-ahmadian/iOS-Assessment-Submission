@@ -1,0 +1,100 @@
+//
+//  TransactionDetailView.swift
+//  ScotiabankChallenge
+//
+//  Created by Mehrdad Behrouz Ahmadian on 2026-01-31.
+//
+
+import SwiftUI
+
+struct TransactionDetailView: View {
+    let transaction: Transaction
+    @Environment(\.dismiss) private var dismiss
+    
+    private var isCredit: Bool { transaction.transactionType == .credit }
+    private var debigImageColor: Color { isCredit ? Color.Transaction.credit : Color.Transaction.debit }
+    
+    // TODO: Improve naming
+    private enum Constants {
+        static let transactinImageSize: CGFloat = 44
+        // Improve image
+        static let transactionImageName = "success-icon"
+        static let creditTransactionText = "Credit transaction"
+        static let debitTransactionText = "Debit transaction"
+        static let closeButtonTitle = "Close"
+        static let navigationTitle = "Transaction Details"
+    }
+    
+    // TODO: Refactor UI to its own component
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: Spacing.large) {
+                    VStack(spacing: Spacing.medium) {
+                        Image(Constants.transactionImageName)
+                            .font(.system(size: Constants.transactinImageSize))
+                            .foregroundStyle(debigImageColor)
+                        
+                        Text(isCredit ? Constants.creditTransactionText : Constants.debitTransactionText)
+                            .font(.title3.weight(.medium))
+                            .padding(.top, .spacing.extraSmall)
+                    }
+                    .padding(.top, .spacing.extraSmall)
+                    
+                    detailsCard
+                    
+                    Button {
+                        dismiss()
+                    } label: {
+                        Text(Constants.closeButtonTitle)
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, .spacing.large)
+                            .background(Color.brandRed.opacity(0.9))
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: Radius.large, style: .continuous))
+                    }
+                    .padding(.spacing.large)
+                }
+                .navigationTitle(Constants.navigationTitle)
+                .navigationBarTitleDisplayMode(.inline)
+            }
+        }
+    }
+    
+    // MARK: - Views
+    private var detailsCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            VStack(alignment: .leading, spacing: Spacing.extraSmall) {
+                Text("From")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                
+                Text("\(transaction.fromAccount) \(transaction.fromCardNumber.last4Char)")
+                    .font(.body)
+                
+                Divider()
+                
+                VStack(alignment: .leading, spacing: Spacing.extraLarge) {
+                    Text("Amount")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    
+                    AmountView(value: transaction.amount.value, currency: transaction.amount.currency)
+                        .font(.title3.weight(.semibold))
+                }
+            }
+            .padding(.spacing.medium)
+            .background(Color(.systemBackground))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.extraLarge, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Radius.extraLarge, style: .continuous)
+                    .stroke(Color(.separator), lineWidth: 1)
+            )
+        }
+    }
+}
+
+//#Preview {
+//    TransactionDetailView()
+//}

@@ -20,7 +20,7 @@ struct TransactionListView: View {
             await viewModel.load()
         }
         .sheet(item: $selectedTransaction) { transaction in
-            EmptyView()
+            TransactionDetailView(transaction: transaction)
         }
     }
     

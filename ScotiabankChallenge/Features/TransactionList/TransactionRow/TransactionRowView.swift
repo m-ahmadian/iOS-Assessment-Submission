@@ -12,8 +12,8 @@ struct TransactionRowView: View {
     
     var body: some View {
         // TODO: Add spacing to public enum
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
+        HStack(spacing: Spacing.medium) {
+            VStack(alignment: .leading, spacing: Spacing.extraSmall) {
                 Text(transaction.merchantName)
                     .font(.body)
                     .foregroundStyle(.primary)
@@ -34,7 +34,7 @@ struct TransactionRowView: View {
             AmountView(value: transaction.amount.value, currency: transaction.amount.currency)
         }
         .contentShape(.rect)
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.small)
     }
 }
 
