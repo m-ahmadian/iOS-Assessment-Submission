@@ -65,6 +65,7 @@ struct TransactionDetailView: View {
                     }
                     .padding(.spacing.large)
                 }
+                .padding(.horizontal, .spacing.large)
                 .navigationTitle(Constants.navigationTitle)
                 .navigationBarTitleDisplayMode(.inline)
             }
@@ -74,17 +75,27 @@ struct TransactionDetailView: View {
     // MARK: - Views
     private var detailsCard: some View {
         VStack(alignment: .leading, spacing: .spacing.medium) {
-            VStack(alignment: .leading, spacing: .spacing.extraSmall) {
-                Text("From")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                
-                Text("\(transaction.fromAccount) \(transaction.fromCardNumber.last4Char)")
-                    .font(.body)
+            VStack(alignment: .leading, spacing: .spacing.large) {
+                VStack(alignment: .leading, spacing: .spacing.small) {
+                    Text("From")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    
+                    HStack(spacing: .spacing.extraSmall) {
+                        Text(transaction.fromAccount)
+                            .font(.body)
+                            .foregroundStyle(.primary)
+                        
+                        
+                        Text(String(format: "(%@)", transaction.fromCardNumber.last4Char))
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 
                 Divider()
                 
-                VStack(alignment: .leading, spacing: .spacing.extraLarge) {
+                VStack(alignment: .leading, spacing: .spacing.small) {
                     Text("Amount")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -95,11 +106,12 @@ struct TransactionDetailView: View {
             }
             .padding(.spacing.medium)
             .background(Color(.systemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: Radius.extraLarge, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: Radius.extraLarge, style: .continuous)
-                    .stroke(Color(.separator), lineWidth: 1)
-            )
+            // TODO: See if this is necessary
+//            .clipShape(RoundedRectangle(cornerRadius: Radius.extraLarge, style: .continuous))
+//            .overlay(
+//                RoundedRectangle(cornerRadius: Radius.extraLarge, style: .continuous)
+//                    .stroke(Color(.separator), lineWidth: 1)
+//            )
         }
     }
 }

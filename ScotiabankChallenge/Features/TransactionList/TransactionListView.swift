@@ -15,6 +15,10 @@ struct TransactionListView: View {
         NavigationStack {
             listView
                 .navigationTitle("Transactions")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+                .toolbarBackground(.brandRed, for: .navigationBar)
+                .toolbarColorScheme(.dark, for: .navigationBar)
         }
         .task {
             await viewModel.load()
@@ -41,8 +45,6 @@ struct TransactionListView: View {
         }
     }
 }
-
-
 
 #Preview {
     TransactionListView()

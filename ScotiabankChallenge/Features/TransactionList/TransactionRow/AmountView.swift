@@ -13,7 +13,8 @@ struct AmountView: View {
     
     var body: some View {
         Text(formattedValue)
-            .font(.caption2)
+            .font(.body)
+            .foregroundStyle(.primary)
     }
     
     private var formattedValue: String {
