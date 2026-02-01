@@ -23,15 +23,19 @@ struct TransactionDetailView: View {
         static let debitTransactionText = "Debit transaction"
         static let closeButtonTitle = "Close"
         static let navigationTitle = "Transaction Details"
+        static let toolTipCollapsedText = "Transactions are processed Monday to Friday (excluding holidays)."
+        static let toolTipExpandedText = "Transactions made before 8:30 pm ET Monday to Friday (excluding holidays) will show up in your account the same day."
     }
     
     // TODO: Refactor UI to its own component
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: Spacing.large) {
-                    VStack(spacing: Spacing.medium) {
+                // TODO: Unify
+                VStack(spacing: .spacing.large) {
+                    VStack(spacing: .spacing.medium) {
                         Image(Constants.transactionImageName)
+                            .renderingMode(.template)
                             .font(.system(size: Constants.transactinImageSize))
                             .foregroundStyle(debigImageColor)
                         
@@ -42,6 +46,11 @@ struct TransactionDetailView: View {
                     .padding(.top, .spacing.extraSmall)
                     
                     detailsCard
+                    
+                    ToolTipView(
+                        collapsedText: Constants.toolTipCollapsedText,
+                        expandedText: Constants.toolTipExpandedText
+                    )
                     
                     Button {
                         dismiss()
@@ -64,8 +73,8 @@ struct TransactionDetailView: View {
     
     // MARK: - Views
     private var detailsCard: some View {
-        VStack(alignment: .leading, spacing: Spacing.medium) {
-            VStack(alignment: .leading, spacing: Spacing.extraSmall) {
+        VStack(alignment: .leading, spacing: .spacing.medium) {
+            VStack(alignment: .leading, spacing: .spacing.extraSmall) {
                 Text("From")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -75,7 +84,7 @@ struct TransactionDetailView: View {
                 
                 Divider()
                 
-                VStack(alignment: .leading, spacing: Spacing.extraLarge) {
+                VStack(alignment: .leading, spacing: .spacing.extraLarge) {
                     Text("Amount")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
