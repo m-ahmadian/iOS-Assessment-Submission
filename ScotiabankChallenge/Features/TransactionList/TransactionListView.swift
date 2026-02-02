@@ -97,7 +97,7 @@ extension TransactionListView {
     }
     
     private func dateHeader(for date: Date) -> some View {
-        VStack(alignment: .leading, spacing: .zero) {
+        VStack(alignment: .leading, spacing: .spacing.none) {
             Text(SectionHeaderFormatter.shared.format(date).uppercased())
                 .font(.system(size: 13, weight: .bold, design: .default))
                 .italic()

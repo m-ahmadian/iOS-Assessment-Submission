@@ -41,7 +41,7 @@ struct ToolTipView: View {
                 }
             }
             
-            Spacer(minLength: .zero)
+            Spacer(minLength: .spacing.none)
         }
         .padding(.spacing.medium)
         .background(Color(.secondarySystemBackground))

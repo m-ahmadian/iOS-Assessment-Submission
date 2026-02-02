@@ -58,7 +58,7 @@ struct TransactionDetailView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, .spacing.large)
-                        .background(Color.brandRed.opacity(0.9))
+                        .background(Color.accentColor.opacity(0.9))
                         .foregroundStyle(.white)
                         .clipShape(RoundedRectangle(cornerRadius: Radius.large, style: .continuous))
                 }

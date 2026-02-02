@@ -12,7 +12,7 @@ struct BrandedNavigationBar: ViewModifier {
         content
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackgroundVisibility(.visible, for: .navigationBar)
-            .toolbarBackground(.brandRed, for: .navigationBar)
+            .toolbarBackground(.accent, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
