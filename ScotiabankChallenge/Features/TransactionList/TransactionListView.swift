@@ -45,7 +45,12 @@ struct TransactionListView: View {
             await viewModel.load()
         }
         .sheet(isPresented: $isSearchPresented) {
-            searchBar
+            TransactionSearchView(transactions: filteredTransactions, searchText: $searchText) { transaction in
+                selectedTransaction = transaction
+            } onDone: {
+                isSearchPresented = false
+            }
+
         }
     }
 }
@@ -79,39 +84,39 @@ extension TransactionListView {
         if viewModel.isLoading {
             ProgressView()
         } else {
-            List(filteredTransactions) { transaction in
-                NavigationLink {
-                    TransactionDetailView(transaction: transaction)
-                } label: {
-                    TransactionRowView(transaction: transaction)
+            List(groupedTransactions) { group in
+                Section {
+                    ForEach(group.transactions) { transaction in
+                        NavigationLink {
+                            TransactionDetailView(transaction: transaction)
+                        } label: {
+                            TransactionRowView(transaction: transaction)
+                        }
+                    }
+                } header: {
+                    dateHeader(for: group.date)
                 }
             }
             .listStyle(.plain)
         }
     }
     
-    // TODO: Move to its own view
-    private var searchBar: some View {
-        NavigationStack {
-            List(filteredTransactions) { transaction in
-                Button {
-                    selectedTransaction = transaction
-                } label: {
-                    TransactionRowView(transaction: transaction)
-                }
-                .buttonStyle(.plain)
-            }
-            .navigationTitle("Search")
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, prompt: "Search Transactions")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") {
-                        isSearchPresented = false
-                    }
-                }
-            }
+    private func dateHeader(for date: Date) -> some View {
+        VStack(alignment: .leading, spacing: .zero) {
+            Text(SectionHeaderFormatter.shared.format(date).uppercased())
+                .font(.system(size: 13, weight: .bold, design: .default))
+                .italic()
+                .foregroundColor(.primary)
+                .padding(.vertical, .spacing.medium)
+                .padding(.horizontal, .spacing.extraLarge)
+            
+            // Bottom border
+            Rectangle()
+                .fill(Color.black)
+                .frame(height: 1)
         }
+        .listRowInsets(EdgeInsets()) // Removes default padding around the header
+        .background(Color(uiColor: .systemBackground))
     }
 }
 
@@ -136,6 +141,24 @@ extension TransactionListView {
             ($0.description?.lowercased().contains(trimmedSearchText) ?? false)
         }
     }
+    
+    private var groupedTransactions: [TransactionGroup] {
+        let grouped = Dictionary(grouping: filteredTransactions) { transactions in
+            Calendar.current.startOfDay(for: transactions.postedDate)
+        }
+        
+        return grouped.map {
+            TransactionGroup(date: $0.key, transactions: $0.value)
+        }
+        .sorted { $0.date > $1.date }
+    }
+}
+
+// MARK: - Transaction Group
+struct TransactionGroup: Identifiable {
+    let id = UUID()
+    let date: Date
+    let transactions: [Transaction]
 }
 
 #Preview {
