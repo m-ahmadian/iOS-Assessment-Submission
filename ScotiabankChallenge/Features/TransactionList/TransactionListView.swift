@@ -28,7 +28,7 @@ struct TransactionListView: View {
                 .navigationTitle(Constants.navigationTitle)
                 .brandedNavigationBar()
                 .toolbar {
-                    ToolbarItem(placement: .subtitle) {
+                    ToolbarItem(placement: .topBarLeading) {
                         filterMenu
                     }
                     
@@ -71,11 +71,6 @@ extension TransactionListView {
                 Image(systemName: Constants.transactionTypePickerImageName)
             }
             .font(.subheadline.weight(.medium))
-            .padding(.vertical, .spacing.extraSmall)
-            .padding(.horizontal, .spacing.medium)
-            .background(.white.opacity(0.15))
-            .clipShape(.capsule)
-            .foregroundStyle(.white)
         }
     }
     
