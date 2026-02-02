@@ -29,46 +29,44 @@ struct TransactionDetailView: View {
     
     // TODO: Refactor UI to its own component
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                // TODO: Unify
-                VStack(spacing: .spacing.large) {
-                    VStack(spacing: .spacing.medium) {
-                        Image(Constants.transactionImageName)
-                            .renderingMode(.template)
-                            .font(.system(size: Constants.transactinImageSize))
-                            .foregroundStyle(debigImageColor)
-                        
-                        Text(isCredit ? Constants.creditTransactionText : Constants.debitTransactionText)
-                            .font(.title3.weight(.medium))
-                            .padding(.top, .spacing.extraSmall)
-                    }
-                    .padding(.top, .spacing.extraSmall)
+        ScrollView {
+            // TODO: Unify
+            VStack(spacing: .spacing.large) {
+                VStack(spacing: .spacing.medium) {
+                    Image(Constants.transactionImageName)
+                        .renderingMode(.template)
+                        .font(.system(size: Constants.transactinImageSize))
+                        .foregroundStyle(debigImageColor)
                     
-                    detailsCard
-                    
-                    ToolTipView(
-                        collapsedText: Constants.toolTipCollapsedText,
-                        expandedText: Constants.toolTipExpandedText
-                    )
-                    
-                    Button {
-                        dismiss()
-                    } label: {
-                        Text(Constants.closeButtonTitle)
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, .spacing.large)
-                            .background(Color.brandRed.opacity(0.9))
-                            .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: Radius.large, style: .continuous))
-                    }
-                    .padding(.spacing.large)
+                    Text(isCredit ? Constants.creditTransactionText : Constants.debitTransactionText)
+                        .font(.title3.weight(.medium))
+                        .padding(.top, .spacing.extraSmall)
+                }
+                .padding(.top, .spacing.extraSmall)
+                
+                detailsCard
+                
+                ToolTipView(
+                    collapsedText: Constants.toolTipCollapsedText,
+                    expandedText: Constants.toolTipExpandedText
+                )
+                
+                Button {
+                    dismiss()
+                } label: {
+                    Text(Constants.closeButtonTitle)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, .spacing.large)
+                        .background(Color.brandRed.opacity(0.9))
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: Radius.large, style: .continuous))
                 }
                 .padding(.horizontal, .spacing.large)
-                .navigationTitle(Constants.navigationTitle)
-                .navigationBarTitleDisplayMode(.inline)
             }
+            .padding(.spacing.large)
+            .navigationTitle(Constants.navigationTitle)
+            .brandedNavigationBar()
         }
     }
     

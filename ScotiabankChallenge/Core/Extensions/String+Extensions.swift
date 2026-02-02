@@ -12,4 +12,8 @@ extension String {
     var last4Char: String {
         String(self.suffix(4))
     }
+    
+    var trimmed: String {
+        trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 }

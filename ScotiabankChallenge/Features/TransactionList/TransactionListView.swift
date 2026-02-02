@@ -26,10 +26,7 @@ struct TransactionListView: View {
         NavigationStack {
             listView
                 .navigationTitle(Constants.navigationTitle)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackgroundVisibility(.visible, for: .navigationBar)
-                .toolbarBackground(.brandRed, for: .navigationBar)
-                .toolbarColorScheme(.dark, for: .navigationBar)
+                .brandedNavigationBar()
                 .toolbar {
                     ToolbarItem(placement: .subtitle) {
                         filterMenu
@@ -46,9 +43,6 @@ struct TransactionListView: View {
         }
         .task {
             await viewModel.load()
-        }
-        .sheet(item: $selectedTransaction) { transaction in
-            TransactionDetailView(transaction: transaction)
         }
         .sheet(isPresented: $isSearchPresented) {
             searchBar
@@ -86,12 +80,11 @@ extension TransactionListView {
             ProgressView()
         } else {
             List(filteredTransactions) { transaction in
-                Button {
-                    selectedTransaction = transaction
+                NavigationLink {
+                    TransactionDetailView(transaction: transaction)
                 } label: {
                     TransactionRowView(transaction: transaction)
                 }
-                .buttonStyle(.plain) // This prevents the row from turning blue/highlighting
             }
             .listStyle(.plain)
         }
@@ -133,7 +126,7 @@ extension TransactionListView {
             }
         }()
         
-        let trimmedSearchText = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let trimmedSearchText = searchText.trimmed.lowercased()
         guard !trimmedSearchText.isEmpty else {
             return filteredByType
         }
