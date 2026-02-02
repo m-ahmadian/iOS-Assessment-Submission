@@ -10,6 +10,8 @@ import SwiftUI
 struct TransactionListView: View {
     @StateObject private var viewModel = TransactionListViewModel()
     @State private var selectedTransaction: Transaction?
+    @State private var filter: TransactionFilter = .all
+    @State private var isFiltering = false
     
     var body: some View {
         NavigationStack {
@@ -19,6 +21,11 @@ struct TransactionListView: View {
                 .toolbarBackgroundVisibility(.visible, for: .navigationBar)
                 .toolbarBackground(.brandRed, for: .navigationBar)
                 .toolbarColorScheme(.dark, for: .navigationBar)
+                .toolbar {
+                    ToolbarItem(placement: .subtitle) {
+                        filterMenu
+                    }
+                }
         }
         .task {
             await viewModel.load()
@@ -27,14 +34,35 @@ struct TransactionListView: View {
             TransactionDetailView(transaction: transaction)
         }
     }
+}
+
+// MARK: - Views
+extension TransactionListView {
+    private var filterMenu: some View {
+        Menu {
+            Picker("Transaction Type", selection: $filter) {
+                ForEach(TransactionFilter.allCases) { option in
+                    Text(option.rawValue).tag(option)
+                }
+            }
+        } label: {
+            HStack(spacing: .spacing.small) {
+                Text(filter.rawValue)
+                Image(systemName: isFiltering ? "chevron.up.circle.fill" : "chevron.down.circle.fill")
+            }
+            .font(.subheadline.weight(.medium))
+            .padding(.vertical, .spacing.extraSmall)
+            .padding(.horizontal, .spacing.medium)
+            .foregroundStyle(.white)
+        }
+    }
     
-    // MARK: - Views
     @ViewBuilder
     private var listView: some View {
         if viewModel.isLoading {
             ProgressView()
         } else {
-            List(viewModel.transactions) { transaction in
+            List(filteredTransactions) { transaction in
                 Button {
                     selectedTransaction = transaction
                 } label: {
@@ -42,6 +70,17 @@ struct TransactionListView: View {
                 }
                 .buttonStyle(.plain) // This prevents the row from turning blue/highlighting
             }
+        }
+    }
+}
+
+// MARK: - Helpers
+extension TransactionListView {
+    private var filteredTransactions: [Transaction] {
+        switch filter {
+        case .all: viewModel.transactions
+        case .debit: viewModel.transactions.filter { $0.transactionType == .debit }
+        case .credit: viewModel.transactions.filter { $0.transactionType == .credit}
         }
     }
 }
