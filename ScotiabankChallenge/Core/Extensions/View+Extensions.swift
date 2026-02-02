@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// MARK: - NavigationBar
 struct BrandedNavigationBar: ViewModifier {
     func body(content: Content) -> some View {
         content
@@ -17,8 +18,39 @@ struct BrandedNavigationBar: ViewModifier {
     }
 }
 
+// MARK: - ButtonStyle
+struct PrimaryButtonStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, .spacing.large)
+            .background(Color.accentColor.opacity(0.9))
+            .foregroundStyle(.white)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.large, style: .continuous))
+    }
+}
+
+// MARK: - Primary Button
+struct PrimaryButton: View {
+    let title: String
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .primaryButtonStyle()
+        }
+    }
+}
+
+// MARK: - View Extension
 extension View {
     func brandedNavigationBar() -> some View {
         modifier(BrandedNavigationBar())
+    }
+    
+    func primaryButtonStyle() -> some View {
+        modifier(PrimaryButtonStyle())
     }
 }
