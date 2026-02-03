@@ -37,6 +37,6 @@ enum Radius {
 
 /// Design tokens used across the app for consistent spacing and corner radius.
 extension CGFloat {
-    static var spacing = Spacing.self
-    static var radius = Radius.self
+    static let spacing = Spacing.self
+    static let radius = Radius.self
 }
