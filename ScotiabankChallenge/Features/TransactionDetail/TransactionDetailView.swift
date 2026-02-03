@@ -13,8 +13,8 @@ struct TransactionDetailView: View {
     
     // TODO: Improve naming
     private enum Constants {
-        static let transactinImageSize: CGFloat = 44
-        static let transactionImageName = "success-icon"
+        static let headerIconPointSize: CGFloat = 44
+        static let headerIconAssetName = "success-icon"
         static let closeButtonTitle = "Close"
         static let navigationTitle = "Transaction Details"
         static let toolTipCollapsedText = "Transactions are processed Monday to Friday (excluding holidays)."
@@ -44,9 +44,9 @@ struct TransactionDetailView: View {
     // MARK: - Views
     private var header: some View {
         VStack(spacing: .spacing.medium) {
-            Image(Constants.transactionImageName)
+            Image(Constants.headerIconAssetName)
                 .renderingMode(.template)
-                .font(.system(size: Constants.transactinImageSize))
+                .font(.system(size: Constants.headerIconPointSize))
                 .foregroundStyle(transaction.transactionType.headerTintColor)
             
             Text(transaction.transactionType.headerTitle)
@@ -111,7 +111,3 @@ private extension TransactionType {
         }
     }
 }
-
-//#Preview {
-//    TransactionDetailView()
-//}

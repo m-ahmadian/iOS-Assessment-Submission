@@ -7,8 +7,8 @@
 
 import Foundation
 
-public struct CurrencyFormatter {
-    public static let shared = CurrencyFormatter()
+struct CurrencyFormatter {
+    static let shared = CurrencyFormatter()
     
     /* NOTE:
     This formatter is intentionally simplified to assume a single currency (CAD)
@@ -16,7 +16,7 @@ public struct CurrencyFormatter {
     should be refactored to cache NumberFormatter instances per currency code
     (e.g. [String: NumberFormatter]) to avoid shared mutation and improve
     correctness and performance. */
-    private let formatter: NumberFormatter = {
+    let formatter: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
         formatter.currencyCode = "CAD"

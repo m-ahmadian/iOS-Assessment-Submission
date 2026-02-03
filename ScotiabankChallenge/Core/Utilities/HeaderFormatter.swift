@@ -7,8 +7,8 @@
 
 import Foundation
 
-public struct SectionHeaderFormatter {
-    public static let shared = SectionHeaderFormatter()
+struct SectionHeaderFormatter {
+    static let shared = SectionHeaderFormatter()
     
     private let formatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -17,7 +17,7 @@ public struct SectionHeaderFormatter {
         return formatter
     }()
     
-    func format(_ data: Date) -> String {
-        formatter.string(from: data).uppercased()
+    func format(_ date: Date) -> String {
+        formatter.string(from: date).uppercased()
     }
 }

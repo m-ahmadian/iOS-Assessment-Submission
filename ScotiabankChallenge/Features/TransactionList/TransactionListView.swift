@@ -19,7 +19,7 @@ struct TransactionListView: View {
         static let navigationTitle = "Transactions"
         static let magnifyingGlassImageName = "magnifyingglass"
         static let transactionTypePicker = "Transaction Type"
-        static let transactionTypePickerImageName = "chevron.down.circle.fill"
+        static let filterChevronSymbolName = "chevron.down.circle.fill"
     }
     
     var body: some View {
@@ -56,7 +56,7 @@ struct TransactionListView: View {
 }
 
 // MARK: - Views
-extension TransactionListView {
+private extension TransactionListView {
     private var filterMenu: some View {
         Menu {
             Picker(Constants.transactionTypePicker, selection: $filter) {
@@ -68,7 +68,7 @@ extension TransactionListView {
             HStack(spacing: .spacing.small) {
                 Text(filter.rawValue)
                     .frame(minWidth: .spacing.large)
-                Image(systemName: Constants.transactionTypePickerImageName)
+                Image(systemName: Constants.filterChevronSymbolName)
             }
             .font(.subheadline.weight(.medium))
         }
@@ -118,7 +118,7 @@ extension TransactionListView {
 // MARK: - Helpers
 extension TransactionListView {
     private var filteredTransactions: [Transaction] {
-        let filteredByType: [Transaction] = {
+        let transactionsByType: [Transaction] = {
             switch filter {
             case .all: viewModel.transactions
             case .debit: viewModel.transactions.filter { $0.transactionType == .debit }
@@ -126,31 +126,35 @@ extension TransactionListView {
             }
         }()
         
-        let trimmedSearchText = searchText.trimmed.lowercased()
+        let trimmedSearchText = searchText.trimmed
         guard !trimmedSearchText.isEmpty else {
-            return filteredByType
+            return transactionsByType
         }
         
-        return filteredByType.filter {
-            $0.merchantName.lowercased().contains(trimmedSearchText) ||
-            ($0.description?.lowercased().contains(trimmedSearchText) ?? false)
+        return transactionsByType.filter { transaction in
+            transaction.merchantName.localizedCaseInsensitiveContains(trimmedSearchText) ||
+            (transaction.description?.localizedCaseInsensitiveContains(trimmedSearchText) ?? false)
         }
     }
     
     private var groupedTransactions: [TransactionGroup] {
-        let grouped = Dictionary(grouping: filteredTransactions) { transactions in
-            Calendar.current.startOfDay(for: transactions.postedDate)
+        let calendar = Calendar.current
+        let grouped = Dictionary(grouping: filteredTransactions) { transaction in
+            calendar.startOfDay(for: transaction.postedDate)
         }
         
-        return grouped.map {
-            TransactionGroup(date: $0.key, transactions: $0.value)
+        return grouped.map { date, transactions in
+            TransactionGroup(
+                date: date,
+                transactions: transactions.sorted { $0.postedDate > $1.postedDate }
+            )
         }
         .sorted { $0.date > $1.date }
     }
 }
 
 // MARK: - Transaction Group
-struct TransactionGroup: Identifiable {
+private struct TransactionGroup: Identifiable {
     let id = UUID()
     let date: Date
     let transactions: [Transaction]

@@ -24,7 +24,7 @@ final class TransactionsRepository: TransactionsRepositoryProtocol {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
         decoder.dateDecodingStrategy = .formatted(dateFormatter)
-        let transactions = try decoder.decode(TransactionHistory.self, from: data)
+        let transactions = try decoder.decode(TransactionListResponse.self, from: data)
         
         // TODO: Sort from most recent
         return transactions.transactions.sorted { $0.postedDate > $1.postedDate }

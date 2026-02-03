@@ -8,34 +8,35 @@
 import Foundation
 
 // MARK: - Spacing
-public enum Spacing {
+enum Spacing {
     /// 0 pt
-    public static let none: CGFloat = .zero
+    static let none: CGFloat = .zero
     /// 4 pt
-    public static let extraSmall: CGFloat = 4
+    static let extraSmall: CGFloat = 4
     /// 8 pt
-    public static let small: CGFloat = 8
+    static let small: CGFloat = 8
     /// 12 pt
-    public static let medium: CGFloat = 12
+    static let medium: CGFloat = 12
     /// 16 pt
-    public static let large: CGFloat = 16
+    static let large: CGFloat = 16
     /// 20 pt
-    public static let extraLarge: CGFloat = 20
+    static let extraLarge: CGFloat = 20
 }
 
 // MARK: - Radius
-public enum Radius {
+enum Radius {
     /// 4 pt
-    public static let small: CGFloat = 4
+    static let small: CGFloat = 4
     /// 8 pt
-    public static let medium: CGFloat = 8
+    static let medium: CGFloat = 8
     /// 12 pt
-    public static let large: CGFloat = 12
+    static let large: CGFloat = 12
     /// 16
-    public static let extraLarge: CGFloat = 16
+    static let extraLarge: CGFloat = 16
 }
 
-public extension CGFloat {
+/// Design tokens used across the app for consistent spacing and corner radius.
+extension CGFloat {
     static var spacing = Spacing.self
     static var radius = Radius.self
 }

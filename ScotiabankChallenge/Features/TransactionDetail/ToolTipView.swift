@@ -14,20 +14,23 @@ struct ToolTipView: View {
     @State private var isExpanded = false
     
     private enum Constants {
-        static let toolTipImageName = "buddy-tip-icon"
-        static let showLessText = "Show less"
-        static let showMoreText = "Show more"
+        static let iconAssetName = "buddy-tip-icon"
+        static let collapseButtonTitle = "Show less"
+        static let expandButtonTitle = "Show more"
+        static let iconWidth: CGFloat = 36
+        static let iconHeight: CGFloat = 24
     }
     
     var body: some View {
         HStack(alignment: .top, spacing: .spacing.medium) {
-            Image(Constants.toolTipImageName)
-                .font(.title3)
+            Image(Constants.iconAssetName)
+                .resizable()
+                .frame(width: Constants.iconWidth, height: Constants.iconHeight)
                 .padding(.top, .spacing.extraSmall)
                 .foregroundStyle(.secondary)
             
             VStack(alignment: .leading, spacing: .spacing.small) {
-                VStack(spacing: .spacing.extraSmall) {
+                VStack(spacing: .spacing.medium) {
                     Text(collapsedText)
                     
                     if isExpanded {
@@ -41,7 +44,7 @@ struct ToolTipView: View {
                 Button {
                     isExpanded.toggle()
                 } label: {
-                    Text(isExpanded ? Constants.showLessText : Constants.showMoreText)
+                    Text(isExpanded ? Constants.collapseButtonTitle : Constants.expandButtonTitle)
                         .font(.subheadline.weight(.semibold))
                 }
             }

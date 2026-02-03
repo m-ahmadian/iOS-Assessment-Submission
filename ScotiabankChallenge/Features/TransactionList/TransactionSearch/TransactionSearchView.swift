@@ -58,7 +58,7 @@ struct TransactionSearchView: View {
 }
 
 // MARK: - Helpers
-extension TransactionSearchView {
+private extension TransactionSearchView {
     private var results: [Transaction] {
         let query = searchText.trimmed
         guard !query.isEmpty else { return transactions }
@@ -71,7 +71,7 @@ extension TransactionSearchView {
 }
 
 // MARK: - Views
-extension TransactionSearchView {
+private extension TransactionSearchView {
     private var emptyStateView: some View {
         ContentUnavailableView(
             Constants.noResultsMessage,
