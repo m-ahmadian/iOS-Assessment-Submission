@@ -11,22 +11,32 @@ protocol TransactionsRepositoryProtocol {
     func fetchTransactions() async throws -> [Transaction]
 }
 
+enum TransactionsRepositoryError: Error {
+    case fileNotFound
+    case decodingFailed
+}
+
 final class TransactionsRepository: TransactionsRepositoryProtocol {
+    private let session: URLSession
+    private let decoder: JSONDecoder
+    
+    init(session: URLSession = .shared, decoder: JSONDecoder = TransactionDateFormatter.shared.makeDecoder()) {
+        self.session = session
+        self.decoder = decoder
+    }
+    
     func fetchTransactions() async throws -> [Transaction] {
         guard let url = Bundle.main.url(forResource: "transaction-list", withExtension: "json") else {
-            throw NSError(domain: "TransactionsRepository", code: 0, userInfo: nil)
+            throw TransactionsRepositoryError.fileNotFound
         }
         
-        let data = try Data(contentsOf: url)
-        // TODO: Take the decoder out of func, so it does not create one everytime
-        let decoder = JSONDecoder()
-        // TODO: Create Date Formatter
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        decoder.dateDecodingStrategy = .formatted(dateFormatter)
-        let transactions = try decoder.decode(TransactionListResponse.self, from: data)
+        let (data, _) = try await session.data(from: url)
         
-        // TODO: Sort from most recent
-        return transactions.transactions.sorted { $0.postedDate > $1.postedDate }
+        do {
+            let response = try decoder.decode(TransactionListResponse.self, from: data)
+            return response.transactions.sorted { $0.postedDate > $1.postedDate }
+        } catch {
+            throw TransactionsRepositoryError.decodingFailed
+        }
     }
 }
