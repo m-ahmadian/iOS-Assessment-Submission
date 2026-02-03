@@ -56,6 +56,7 @@ struct TransactionDetailView: View {
                 .renderingMode(.template)
                 .font(.system(size: Layout.headerIconPointSize))
                 .foregroundStyle(transaction.transactionType.headerTintColor)
+                .accessibilityHidden(true)
             
             Text(transaction.transactionType.headerTitle)
                 .font(.title3.weight(.medium))
@@ -96,6 +97,7 @@ struct TransactionDetailView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var amountSection: some View {
@@ -106,6 +108,7 @@ struct TransactionDetailView: View {
             
             AmountView(value: transaction.amount.value, sign: .none)
         }
+        .accessibilityElement(children: .combine)
     }
     
     private var closeButton: some View {

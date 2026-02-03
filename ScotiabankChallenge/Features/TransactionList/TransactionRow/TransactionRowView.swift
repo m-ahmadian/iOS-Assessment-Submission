@@ -9,6 +9,12 @@ import SwiftUI
 
 struct TransactionRowView: View {
     let transaction: Transaction
+
+    private enum Labels {
+        static let openDetailsHint = "Opens transaction details"
+        static let debitPrefix = "Debit"
+        static let creditPrefix = "Credit"
+    }
     
     var body: some View {
         HStack(spacing: .spacing.medium) {
@@ -32,9 +38,32 @@ struct TransactionRowView: View {
         }
         .contentShape(.rect)
         .padding(.vertical, Spacing.small)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityValue(accessibilityValue)
+        .accessibilityHint(Labels.openDetailsHint)
     }
     
     private var amountSign: AmountSign {
         transaction.transactionType == .debit ? .debit : .credit
+    }
+
+    private var accessibilityLabel: String {
+        var parts = [transaction.merchantName]
+
+        if let description = transaction.description?.trimmed, !description.isBlank {
+            parts.append(description)
+        }
+
+        return parts.joined(separator: ", ")
+    }
+
+    private var accessibilityValue: String {
+        let formatted = CurrencyFormatter.shared.format(transaction.amount.value)
+
+        return switch transaction.transactionType {
+        case .debit: "\(Labels.debitPrefix) \(formatted)"
+        case .credit: "\(Labels.creditPrefix) \(formatted)"
+        }
     }
 }

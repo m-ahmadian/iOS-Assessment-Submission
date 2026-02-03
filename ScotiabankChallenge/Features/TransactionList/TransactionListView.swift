@@ -18,6 +18,10 @@ struct TransactionListView: View {
         static let navigationTitle = "Transactions"
         static let transactionTypePicker = "Transaction Type"
         static let loadErrorTitle = "Couldn't load transactions"
+        static let filterMenuLabel = "Filter transactions"
+        static let filterMenuHint = "Filters the list by transaction type"
+        static let searchButtonLabel = "Search transactions"
+        static let loadingLabel = "Loading transactions"
     }
 
     private enum Symbols {
@@ -40,6 +44,7 @@ struct TransactionListView: View {
                         } label: {
                             Image(systemName: Symbols.magnifyingGlass)
                         }
+                        .accessibilityLabel(Labels.searchButtonLabel)
                     }
                 }
                 .navigationDestination(item: $selectedTransaction) { transaction in
@@ -82,12 +87,16 @@ extension TransactionListView {
             }
             .font(.subheadline.weight(.medium))
         }
+        .accessibilityLabel(Labels.filterMenuLabel)
+        .accessibilityValue(filter.rawValue)
+        .accessibilityHint(Labels.filterMenuHint)
     }
     
     @ViewBuilder
     private var listView: some View {
         if viewModel.isLoading {
             ProgressView()
+                .accessibilityLabel(Labels.loadingLabel)
         } else if let errorMessage = viewModel.errorMessage {
             loadErrorView(message: errorMessage)
         } else {
@@ -124,6 +133,7 @@ extension TransactionListView {
                 .foregroundColor(.primary)
                 .padding(.vertical, .spacing.medium)
                 .padding(.horizontal, .spacing.extraLarge)
+                .accessibilityAddTraits(.isHeader)
             
             // Bottom border
             Rectangle()

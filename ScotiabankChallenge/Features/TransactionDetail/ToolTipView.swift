@@ -20,6 +20,9 @@ struct ToolTipView: View {
     private enum Labels {
         static let collapseButtonTitle = "Show less"
         static let expandButtonTitle = "Show more"
+        static let collapseAccessibilityLabel = "Show less about processing times"
+        static let expandAccessibilityLabel = "Show more about processing times"
+        static let toggleHint = "Toggles additional transaction processing details"
     }
 
     private enum Layout {
@@ -34,6 +37,7 @@ struct ToolTipView: View {
                 .frame(width: Layout.iconWidth, height: Layout.iconHeight)
                 .padding(.top, .spacing.extraSmall)
                 .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: .spacing.small) {
                 VStack(alignment: .leading, spacing: .spacing.medium) {
@@ -56,6 +60,8 @@ struct ToolTipView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.blue)
                 }
+                .accessibilityLabel(isExpanded ? Labels.collapseAccessibilityLabel : Labels.expandAccessibilityLabel)
+                .accessibilityHint(Labels.toggleHint)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
