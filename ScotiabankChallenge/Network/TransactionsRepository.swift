@@ -14,6 +14,15 @@ protocol TransactionsRepositoryProtocol {
 enum TransactionsRepositoryError: Error, Equatable {
     case fileNotFound
     case decodingFailed
+    case unknown
+
+    var message: String {
+        switch self {
+        case .fileNotFound: "Transaction data could not be found."
+        case .decodingFailed: "Transaction data could not be read."
+        case .unknown: "Something went wrong while loading transactions."
+        }
+    }
 }
 
 final class TransactionsRepository: TransactionsRepositoryProtocol {
@@ -47,6 +56,8 @@ final class TransactionsRepository: TransactionsRepositoryProtocol {
             return response.transactions.sorted { $0.postedDate > $1.postedDate }
         } catch is DecodingError {
             throw TransactionsRepositoryError.decodingFailed
+        } catch {
+            throw TransactionsRepositoryError.unknown
         }
     }
 }

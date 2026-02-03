@@ -18,11 +18,13 @@ struct TransactionListView: View {
     private enum Labels {
         static let navigationTitle = "Transactions"
         static let transactionTypePicker = "Transaction Type"
+        static let loadErrorTitle = "Couldn't load transactions"
     }
 
     private enum Symbols {
         static let magnifyingGlass = "magnifyingglass"
         static let filterChevron = "chevron.down.circle.fill"
+        static let warningTriangle = "exclamationmark.triangle"
     }
     
     var body: some View {
@@ -84,6 +86,12 @@ private extension TransactionListView {
     private var listView: some View {
         if viewModel.isLoading {
             ProgressView()
+        } else if let errorMessage = viewModel.errorMessage {
+            ContentUnavailableView(
+                Labels.loadErrorTitle,
+                systemImage: Symbols.warningTriangle,
+                description: Text(errorMessage)
+            )
         } else {
             List(groupedTransactions) { group in
                 Section {

@@ -12,6 +12,7 @@ import Combine
 final class TransactionListViewModel: ObservableObject {
     @Published var transactions: [Transaction] = []
     @Published private(set) var isLoading: Bool = false
+    @Published private(set) var errorMessage: String?
     
     private let repository: TransactionsRepositoryProtocol
     init(repository: TransactionsRepositoryProtocol = TransactionsRepository()) {
@@ -20,12 +21,14 @@ final class TransactionListViewModel: ObservableObject {
     
     func load() async {
         isLoading = true
+        errorMessage = nil
         defer { isLoading = false }
         
         do {
             transactions = try await repository.fetchTransactions()
         } catch {
-            // TODO: Error message
+            let repositoryError = error as? TransactionsRepositoryError ?? .unknown
+            errorMessage = repositoryError.message
         }
     }
 }
