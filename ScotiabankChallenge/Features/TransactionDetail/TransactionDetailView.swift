@@ -11,30 +11,38 @@ struct TransactionDetailView: View {
     let transaction: Transaction
     @Environment(\.dismiss) private var dismiss
     
-    // TODO: Improve naming
-    private enum Constants {
-        static let headerIconPointSize: CGFloat = 44
-        static let headerIconAssetName = "success-icon"
+    private enum Assets {
+        static let headerIcon = "success-icon"
+    }
+
+    private enum Labels {
         static let closeButtonTitle = "Close"
         static let navigationTitle = "Transaction Details"
-        static let toolTipCollapsedText = "Transactions are processed Monday to Friday (excluding holidays)."
-        static let toolTipExpandedText = "Transactions made before 8:30 pm ET Monday to Friday (excluding holidays) will show up in your account the same day."
+    }
+
+    private enum Layout {
+        static let headerIconPointSize: CGFloat = 44
+    }
+
+    private enum TooltipCopy {
+        static let collapsedText = "Transactions are processed Monday to Friday (excluding holidays)."
+        static let expandedText = "Transactions made before 8:30 pm ET Monday to Friday (excluding holidays) will show up in your account the same day."
     }
     
     var body: some View {
-        // TODO: Check if scroll view is necessary
+        // Allow smaller screens to scroll when content doesn't fit.
         ScrollView {
             VStack(spacing: .spacing.large) {
                 header
                 detailsCard
                 ToolTipView(
-                    collapsedText: Constants.toolTipCollapsedText,
-                    expandedText: Constants.toolTipExpandedText
+                    collapsedText: TooltipCopy.collapsedText,
+                    expandedText: TooltipCopy.expandedText
                 )
             }
             .padding(.spacing.large)
         }
-        .navigationTitle(Constants.navigationTitle)
+        .navigationTitle(Labels.navigationTitle)
         .brandedNavigationBar()
         .safeAreaInset(edge: .bottom) {
             closeButton
@@ -44,9 +52,9 @@ struct TransactionDetailView: View {
     // MARK: - Views
     private var header: some View {
         VStack(spacing: .spacing.medium) {
-            Image(Constants.headerIconAssetName)
+            Image(Assets.headerIcon)
                 .renderingMode(.template)
-                .font(.system(size: Constants.headerIconPointSize))
+                .font(.system(size: Layout.headerIconPointSize))
                 .foregroundStyle(transaction.transactionType.headerTintColor)
             
             Text(transaction.transactionType.headerTitle)
@@ -69,7 +77,7 @@ struct TransactionDetailView: View {
                             .font(.body)
                             .foregroundStyle(.primary)
                         
-                        Text(String(format: "(%@)", transaction.fromCardNumber.last4Characters))
+                        Text(String(format: "(%@)", transaction.fromCardNumber.last4))
                             .font(.body)
                             .foregroundStyle(.secondary)
                     }
@@ -91,7 +99,7 @@ struct TransactionDetailView: View {
     }
     
     private var closeButton: some View {
-        PrimaryButton(title: Constants.closeButtonTitle) { dismiss() }
+        PrimaryButton(title: Labels.closeButtonTitle) { dismiss() }
             .padding(.spacing.large)
     }
 }
@@ -106,8 +114,8 @@ private extension TransactionType {
     
     var headerTintColor: Color {
         switch self {
-        case .debit: Color.Transaction.debit
-        case .credit: Color.Transaction.credit
+        case .debit: Color.TransactionTypePalette.debit
+        case .credit: Color.TransactionTypePalette.credit
         }
     }
 }

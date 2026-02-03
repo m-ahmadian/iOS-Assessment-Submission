@@ -8,8 +8,8 @@
 import Foundation
 
 extension String {
-    // TODO: Improve naming
-    var last4Characters: String {
+    /// Returns the last 4 characters for display (e.g., card numbers).
+    var last4: String {
         String(self.suffix(4))
     }
     

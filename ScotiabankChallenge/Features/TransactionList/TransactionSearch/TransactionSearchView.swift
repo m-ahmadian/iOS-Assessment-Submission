@@ -13,13 +13,16 @@ struct TransactionSearchView: View {
     let onSelect: (Transaction) -> Void
     let onDone: () -> Void
     
-    private enum Constants {
+    private enum Labels {
         static let navigationTitle = "Search"
         static let searchPrompt = "Search Transactions"
         static let doneButtonTitle = "Done"
-        static let magnifyingGlassName = "magnifyingglass"
         static let noResultsMessage = "No results"
         static let noResultsSubtitle = "Try searching with a different merchant or description."
+    }
+
+    private enum Symbols {
+        static let magnifyingGlass = "magnifyingglass"
     }
     
     var body: some View {
@@ -39,16 +42,16 @@ struct TransactionSearchView: View {
                     .listStyle(.plain)
                 }
             }
-            .navigationTitle(Constants.navigationTitle)
+            .navigationTitle(Labels.navigationTitle)
             .brandedNavigationBar()
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: Constants.searchPrompt
+                prompt: Labels.searchPrompt
             )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(Constants.doneButtonTitle) {
+                    Button(Labels.doneButtonTitle) {
                         onDone()
                     }
                 }
@@ -74,9 +77,9 @@ private extension TransactionSearchView {
 private extension TransactionSearchView {
     private var emptyStateView: some View {
         ContentUnavailableView(
-            Constants.noResultsMessage,
-            systemImage: Constants.magnifyingGlassName,
-            description: Text(Constants.noResultsSubtitle)
+            Labels.noResultsMessage,
+            systemImage: Symbols.magnifyingGlass,
+            description: Text(Labels.noResultsSubtitle)
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()

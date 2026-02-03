@@ -13,6 +13,7 @@ struct TransactionDateFormatter {
     private let formatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = .current
+        // Matches the `posted_date` format in the transaction JSON payload.
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter
     }()

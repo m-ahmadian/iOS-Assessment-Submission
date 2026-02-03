@@ -15,17 +15,20 @@ struct TransactionListView: View {
     @State private var isSearchPresented = false
     @State private var searchText: String = ""
     
-    private enum Constants {
+    private enum Labels {
         static let navigationTitle = "Transactions"
-        static let magnifyingGlassImageName = "magnifyingglass"
         static let transactionTypePicker = "Transaction Type"
-        static let filterChevronSymbolName = "chevron.down.circle.fill"
+    }
+
+    private enum Symbols {
+        static let magnifyingGlass = "magnifyingglass"
+        static let filterChevron = "chevron.down.circle.fill"
     }
     
     var body: some View {
         NavigationStack {
             listView
-                .navigationTitle(Constants.navigationTitle)
+                .navigationTitle(Labels.navigationTitle)
                 .brandedNavigationBar()
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
@@ -36,7 +39,7 @@ struct TransactionListView: View {
                         Button {
                             isSearchPresented = true
                         } label: {
-                            Image(systemName: Constants.magnifyingGlassImageName)
+                            Image(systemName: Symbols.magnifyingGlass)
                         }
                     }
                 }
@@ -62,7 +65,7 @@ struct TransactionListView: View {
 private extension TransactionListView {
     private var filterMenu: some View {
         Menu {
-            Picker(Constants.transactionTypePicker, selection: $filter) {
+            Picker(Labels.transactionTypePicker, selection: $filter) {
                 ForEach(TransactionFilter.allCases) { option in
                     Text(option.rawValue).tag(option)
                 }
@@ -71,7 +74,7 @@ private extension TransactionListView {
             HStack(spacing: .spacing.small) {
                 Text(filter.rawValue)
                     .frame(minWidth: .spacing.large)
-                Image(systemName: Constants.filterChevronSymbolName)
+                Image(systemName: Symbols.filterChevron)
             }
             .font(.subheadline.weight(.medium))
         }
@@ -121,6 +124,7 @@ private extension TransactionListView {
 // MARK: - Helpers
 extension TransactionListView {
     private var filteredTransactions: [Transaction] {
+        // Apply type filter first, then refine using the search query.
         let transactionsByType: [Transaction] = {
             switch filter {
             case .all: viewModel.transactions
@@ -143,6 +147,7 @@ extension TransactionListView {
     private var groupedTransactions: [TransactionGroup] {
         let calendar = Calendar.current
         let grouped = Dictionary(grouping: filteredTransactions) { transaction in
+            // Group by local calendar day for list sections.
             calendar.startOfDay(for: transaction.postedDate)
         }
         

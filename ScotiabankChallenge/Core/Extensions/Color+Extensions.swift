@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-// TODO: Improve
 extension Color {
-    struct Transaction {
+    /// Color palette for transaction types.
+    struct TransactionTypePalette {
         static let debit = brandRed
         static let credit = Color.green
     }
