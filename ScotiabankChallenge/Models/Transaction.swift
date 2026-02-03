@@ -25,7 +25,7 @@ struct Amount: Decodable {
 }
 
 // MARK: - Transaction
-struct Transaction: Decodable, Identifiable {
+struct Transaction: Decodable, Hashable, Identifiable {
     let id: String
     let transactionType: TransactionType
     let merchantName: String
@@ -44,5 +44,13 @@ struct Transaction: Decodable, Identifiable {
         case postedDate = "posted_date"
         case fromAccount = "from_account"
         case fromCardNumber = "from_card_number"
+    }
+    
+    static func == (lhs: Transaction, rhs: Transaction) -> Bool {
+        lhs.id == rhs.id
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
     }
 }

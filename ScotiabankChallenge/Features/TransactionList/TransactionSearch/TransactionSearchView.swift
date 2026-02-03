@@ -10,7 +10,7 @@ import SwiftUI
 struct TransactionSearchView: View {
     let transactions: [Transaction]
     @Binding var searchText: String
-    let onSelect: (Transaction) -> Void
+    @Binding var selectedTransaction: Transaction?
     let onDone: () -> Void
     
     private enum Labels {
@@ -33,7 +33,8 @@ struct TransactionSearchView: View {
                 } else {
                     List(results) { transaction in
                         Button {
-                            onSelect(transaction)
+                            selectedTransaction = transaction
+                            onDone()
                         } label: {
                             TransactionRowView(transaction: transaction)
                         }

@@ -11,7 +11,6 @@ struct TransactionListView: View {
     @StateObject private var viewModel = TransactionListViewModel()
     @State private var selectedTransaction: Transaction?
     @State private var filter: TransactionFilter = .all
-    @State private var isFiltering = false
     @State private var isSearchPresented = false
     @State private var searchText: String = ""
     
@@ -43,6 +42,9 @@ struct TransactionListView: View {
                         }
                     }
                 }
+                .navigationDestination(item: $selectedTransaction) { transaction in
+                    TransactionDetailView(transaction: transaction)
+                }
         }
         .task {
             await viewModel.load()
@@ -50,10 +52,9 @@ struct TransactionListView: View {
         .sheet(isPresented: $isSearchPresented) {
             TransactionSearchView(
                 transactions: filteredTransactions,
-                searchText: $searchText
-            ) { transaction in
-                selectedTransaction = transaction
-            } onDone: {
+                searchText: $searchText,
+                selectedTransaction: $selectedTransaction
+            ) {
                 isSearchPresented = false
             }
         }
