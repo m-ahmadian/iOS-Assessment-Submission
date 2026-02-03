@@ -7,7 +7,11 @@
 
 import Foundation
 
-struct SectionHeaderFormatter {
+protocol SectionHeaderFormatting {
+    func format(_ date: Date) -> String
+}
+
+struct SectionHeaderFormatter: SectionHeaderFormatting {
     static let shared = SectionHeaderFormatter()
     
     private let formatter: DateFormatter = {

@@ -8,7 +8,10 @@
 import SwiftUI
 
 struct TransactionListView: View {
-    @StateObject private var viewModel = TransactionListViewModel()
+    @StateObject private var viewModel: TransactionListViewModel
+    private let headerFormatter: SectionHeaderFormatting
+    private let calendar: Calendar
+    private let currencyFormatter: CurrencyFormatting
     @State private var selectedTransaction: Transaction?
     @State private var filter: TransactionFilter = .all
     @State private var isSearchPresented = false
@@ -18,6 +21,18 @@ struct TransactionListView: View {
         static let magnifyingGlass = "magnifyingglass"
         static let filterChevron = "chevron.down.circle.fill"
         static let warningTriangle = "exclamationmark.triangle"
+    }
+
+    init(
+        viewModel: TransactionListViewModel,
+        headerFormatter: SectionHeaderFormatting = SectionHeaderFormatter(),
+        calendar: Calendar = .current,
+        currencyFormatter: CurrencyFormatting = CurrencyFormatter()
+    ) {
+        _viewModel = StateObject(wrappedValue: viewModel)
+        self.headerFormatter = headerFormatter
+        self.calendar = calendar
+        self.currencyFormatter = currencyFormatter
     }
     
     var body: some View {
@@ -96,7 +111,10 @@ extension TransactionListView {
                         NavigationLink {
                             TransactionDetailView(transaction: transaction)
                         } label: {
-                            TransactionRowView(transaction: transaction)
+                            TransactionRowView(
+                                transaction: transaction,
+                                currencyFormatter: currencyFormatter
+                            )
                         }
                     }
                 } header: {
@@ -117,7 +135,7 @@ extension TransactionListView {
     
     private func dateHeader(for date: Date) -> some View {
         VStack(alignment: .leading, spacing: .spacing.none) {
-            Text(SectionHeaderFormatter.shared.format(date).uppercased())
+            Text(headerFormatter.format(date))
                 .font(.system(size: 13, weight: .bold, design: .default))
                 .italic()
                 .foregroundColor(.primary)
@@ -160,7 +178,6 @@ extension TransactionListView {
     }
     
     private var groupedTransactions: [TransactionGroup] {
-        let calendar = Calendar.current
         let grouped = Dictionary(grouping: filteredTransactions) { transaction in
             // Group by local calendar day for list sections.
             calendar.startOfDay(for: transaction.postedDate)

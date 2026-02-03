@@ -16,6 +16,17 @@ enum AmountSign {
 struct AmountView: View {
     let value: Double
     let sign: AmountSign
+    private let formatter: CurrencyFormatting
+
+    init(
+        value: Double,
+        sign: AmountSign,
+        formatter: CurrencyFormatting = CurrencyFormatter()
+    ) {
+        self.value = value
+        self.sign = sign
+        self.formatter = formatter
+    }
     
     var body: some View {
         Text(displayText)
@@ -25,7 +36,7 @@ struct AmountView: View {
     }
     
     private var displayText: String {
-        let formatted = CurrencyFormatter.shared.format(value)
+        let formatted = formatter.format(value)
         
         return switch sign {
         case .none, .credit: formatted

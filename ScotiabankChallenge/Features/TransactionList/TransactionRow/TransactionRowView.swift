@@ -9,6 +9,15 @@ import SwiftUI
 
 struct TransactionRowView: View {
     let transaction: Transaction
+    private let currencyFormatter: CurrencyFormatting
+
+    init(
+        transaction: Transaction,
+        currencyFormatter: CurrencyFormatting = CurrencyFormatter()
+    ) {
+        self.transaction = transaction
+        self.currencyFormatter = currencyFormatter
+    }
     
     var body: some View {
         HStack(spacing: .spacing.medium) {
@@ -28,7 +37,11 @@ struct TransactionRowView: View {
             
             Spacer()
             
-            AmountView(value: transaction.amount.value, sign: amountSign)
+            AmountView(
+                value: transaction.amount.value,
+                sign: amountSign,
+                formatter: currencyFormatter
+            )
         }
         .contentShape(.rect)
         .padding(.vertical, Spacing.small)
@@ -53,7 +66,7 @@ struct TransactionRowView: View {
     }
 
     private var accessibilityValue: String {
-        let formatted = CurrencyFormatter.shared.format(transaction.amount.value)
+        let formatted = currencyFormatter.format(transaction.amount.value)
 
         return switch transaction.transactionType {
         case .debit: "\(String.localized(.transactionRowDebitPrefix)) \(formatted)"

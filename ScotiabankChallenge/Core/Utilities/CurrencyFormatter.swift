@@ -7,7 +7,11 @@
 
 import Foundation
 
-struct CurrencyFormatter {
+protocol CurrencyFormatting {
+    func format(_ value: Double) -> String
+}
+
+struct CurrencyFormatter: CurrencyFormatting {
     static let shared = CurrencyFormatter()
     
     /* NOTE:
