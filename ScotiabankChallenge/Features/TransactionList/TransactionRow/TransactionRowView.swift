@@ -11,9 +11,9 @@ struct TransactionRowView: View {
     let transaction: Transaction
 
     private enum Labels {
-        static let openDetailsHint = "Opens transaction details"
-        static let debitPrefix = "Debit"
-        static let creditPrefix = "Credit"
+        static let openDetailsHint: String = localize(.transactionRowOpenDetailsHint)
+        static let debitPrefix: String = localize(.transactionRowDebitPrefix)
+        static let creditPrefix: String = localize(.transactionRowCreditPrefix)
     }
     
     var body: some View {

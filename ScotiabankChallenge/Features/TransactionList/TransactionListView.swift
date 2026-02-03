@@ -15,13 +15,13 @@ struct TransactionListView: View {
     @State private var searchText: String = ""
     
     private enum Labels {
-        static let navigationTitle = "Transactions"
-        static let transactionTypePicker = "Transaction Type"
-        static let loadErrorTitle = "Couldn't load transactions"
-        static let filterMenuLabel = "Filter transactions"
-        static let filterMenuHint = "Filters the list by transaction type"
-        static let searchButtonLabel = "Search transactions"
-        static let loadingLabel = "Loading transactions"
+        static let navigationTitle: String = .localize(.transactionListTitle)
+        static let transactionTypePicker: String = .localize(.transactionListTypePicker)
+        static let loadErrorTitle: String = .localize(.transactionListLoadErrorTitle)
+        static let filterMenuLabel: String = .localize(.transactionListFilterMenuLabel)
+        static let filterMenuHint: String = .localize(.transactionListFilterMenuHint)
+        static let searchButtonLabel: String = .localize(.transactionListSearchButtonLabel)
+        static let loadingLabel: String = .localize(.transactionListLoadingLabel)
     }
 
     private enum Symbols {
@@ -76,19 +76,19 @@ extension TransactionListView {
         Menu {
             Picker(Labels.transactionTypePicker, selection: $filter) {
                 ForEach(TransactionFilter.allCases) { option in
-                    Text(option.rawValue).tag(option)
+                    Text(option.localizedLabel).tag(option)
                 }
             }
         } label: {
             HStack(spacing: .spacing.small) {
-                Text(filter.rawValue)
+                Text(filter.localizedLabel)
                     .frame(minWidth: .spacing.large)
                 Image(systemName: Symbols.filterChevron)
             }
             .font(.subheadline.weight(.medium))
         }
         .accessibilityLabel(Labels.filterMenuLabel)
-        .accessibilityValue(filter.rawValue)
+        .accessibilityValue(filter.localizedLabel)
         .accessibilityHint(Labels.filterMenuHint)
     }
     

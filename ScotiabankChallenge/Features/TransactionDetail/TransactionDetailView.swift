@@ -16,8 +16,8 @@ struct TransactionDetailView: View {
     }
 
     private enum Labels {
-        static let closeButtonTitle = "Close"
-        static let navigationTitle = "Transaction Details"
+        static let closeButtonTitle: String = .localize(.transactionDetailClose)
+        static let navigationTitle: String = .localize(.transactionDetailTitle)
     }
 
     private enum Layout {
@@ -25,8 +25,8 @@ struct TransactionDetailView: View {
     }
 
     private enum TooltipCopy {
-        static let collapsedText = "Transactions are processed Monday to Friday (excluding holidays)."
-        static let expandedText = "Transactions made before 8:30 pm ET Monday to Friday (excluding holidays) will show up in your account the same day."
+        static let collapsedText: String = .localize(.transactionDetailProcessingCollapsed)
+        static let expandedText: String = .localize(.transactionDetailProcessingExpanded)
     }
     
     var body: some View {
@@ -83,7 +83,7 @@ struct TransactionDetailView: View {
 
     private var fromSection: some View {
         VStack(alignment: .leading, spacing: .spacing.small) {
-            Text("From")
+            Text(String.localize(.transactionDetailFrom))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             
@@ -92,7 +92,7 @@ struct TransactionDetailView: View {
                     .font(.body)
                     .foregroundStyle(.primary)
                 
-                Text(String(format: "(%@)", transaction.fromCardNumber.last4))
+                Text(String(format: String.localize(.transactionDetailFromCardSuffix), transaction.fromCardNumber.last4))
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -102,7 +102,7 @@ struct TransactionDetailView: View {
 
     private var amountSection: some View {
         VStack(alignment: .leading, spacing: .spacing.small) {
-            Text("Amount")
+            Text(String.localize(.transactionDetailAmount))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             
@@ -120,8 +120,8 @@ struct TransactionDetailView: View {
 extension TransactionType {
     fileprivate var headerTitle: String {
         switch self {
-        case .debit: "Debit transaction"
-        case .credit: "Credit transaction"
+        case .debit: .localize(.transactionDetailTypeDebit)
+        case .credit: .localize(.transactionDetailTypeCredit)
         }
     }
 

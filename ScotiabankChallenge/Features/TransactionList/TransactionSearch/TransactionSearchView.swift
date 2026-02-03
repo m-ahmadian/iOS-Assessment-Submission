@@ -14,11 +14,11 @@ struct TransactionSearchView: View {
     let onDone: () -> Void
     
     private enum Labels {
-        static let navigationTitle = "Search"
-        static let searchPrompt = "Search Transactions"
-        static let doneButtonTitle = "Done"
-        static let noResultsMessage = "No results"
-        static let noResultsSubtitle = "Try searching with a different merchant or description."
+        static let navigationTitle: String = .localize(.transactionSearchTitle)
+        static let searchPrompt: String = .localize(.transactionSearchPrompt)
+        static let doneButtonTitle: String = .localize(.transactionSearchDone)
+        static let noResultsMessage: String = .localize(.transactionSearchEmptyTitle)
+        static let noResultsSubtitle: String = .localize(.transactionSearchEmptySubtitle)
     }
 
     private enum Symbols {
