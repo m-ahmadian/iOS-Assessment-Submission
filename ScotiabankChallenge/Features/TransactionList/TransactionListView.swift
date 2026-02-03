@@ -24,8 +24,8 @@ struct TransactionListView: View {
 
     init(
         viewModel: TransactionListViewModel,
-        headerFormatter: SectionHeaderFormatting = SectionHeaderFormatter(),
-        currencyFormatter: CurrencyFormatting = CurrencyFormatter()
+        headerFormatter: SectionHeaderFormatting = SectionHeaderFormatter.shared,
+        currencyFormatter: CurrencyFormatting = CurrencyFormatter.shared
     ) {
         _viewModel = StateObject(wrappedValue: viewModel)
         self.headerFormatter = headerFormatter

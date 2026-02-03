@@ -14,6 +14,8 @@ protocol CurrencyFormatting {
 struct CurrencyFormatter: CurrencyFormatting {
     static let shared = CurrencyFormatter()
     
+    private init() {}
+    
     /* NOTE:
     This formatter is intentionally simplified to assume a single currency (CAD)
     for this challenge. If multi-currency support is added in the future, this

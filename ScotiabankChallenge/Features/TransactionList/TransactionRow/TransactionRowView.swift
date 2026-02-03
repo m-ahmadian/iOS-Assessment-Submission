@@ -13,7 +13,7 @@ struct TransactionRowView: View {
 
     init(
         transaction: Transaction,
-        currencyFormatter: CurrencyFormatting = CurrencyFormatter()
+        currencyFormatter: CurrencyFormatting = CurrencyFormatter.shared
     ) {
         self.transaction = transaction
         self.currencyFormatter = currencyFormatter

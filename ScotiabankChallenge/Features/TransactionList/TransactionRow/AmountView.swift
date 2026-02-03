@@ -21,7 +21,7 @@ struct AmountView: View {
     init(
         value: Double,
         sign: AmountSign,
-        formatter: CurrencyFormatting = CurrencyFormatter()
+        formatter: CurrencyFormatting = CurrencyFormatter.shared
     ) {
         self.value = value
         self.sign = sign

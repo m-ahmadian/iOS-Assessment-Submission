@@ -14,6 +14,8 @@ protocol SectionHeaderFormatting {
 struct SectionHeaderFormatter: SectionHeaderFormatting {
     static let shared = SectionHeaderFormatter()
     
+    private init() {}
+    
     private let formatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = .current
