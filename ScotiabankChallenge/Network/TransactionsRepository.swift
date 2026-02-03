@@ -7,10 +7,13 @@
 
 import Foundation
 
-protocol TransactionsRepositoryProtocol {
+// MARK: - Protocol
+// Sendable so it can be passed between the background Repo and the MainActor ViewModel
+protocol TransactionsRepositoryProtocol: Sendable {
     func fetchTransactions() async throws -> [Transaction]
 }
 
+// MARK: - Errors
 enum TransactionsRepositoryError: Error, Equatable {
     case fileNotFound
     case decodingFailed
@@ -25,20 +28,21 @@ enum TransactionsRepositoryError: Error, Equatable {
     }
 }
 
+// MARK: - Repository
 final class TransactionsRepository: TransactionsRepositoryProtocol {
     private let session: URLSession
-    private let decoder: JSONDecoder
+    private let decoderFactory: @Sendable () -> JSONDecoder
     private let resourceURL: URL?
     private let bundle: Bundle
     
     init(
         session: URLSession = .shared,
-        decoder: JSONDecoder = TransactionDateFormatter.shared.makeDecoder(),
+        decoderFactory: @escaping @Sendable () -> JSONDecoder = { TransactionDateFormatter.makeDecoder() },
         resourceURL: URL? = nil,
         bundle: Bundle = .main
     ) {
         self.session = session
-        self.decoder = decoder
+        self.decoderFactory = decoderFactory
         self.resourceURL = resourceURL
         self.bundle = bundle
     }
@@ -52,6 +56,7 @@ final class TransactionsRepository: TransactionsRepositoryProtocol {
         let (data, _) = try await session.data(from: url)
         
         do {
+            let decoder = decoderFactory()
             let response = try decoder.decode(TransactionListResponse.self, from: data)
             return response.transactions.sorted { $0.postedDate > $1.postedDate }
         } catch is DecodingError {
