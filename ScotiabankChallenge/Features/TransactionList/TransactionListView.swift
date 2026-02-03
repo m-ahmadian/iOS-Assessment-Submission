@@ -171,7 +171,3 @@ private struct TransactionGroup: Identifiable {
     let date: Date
     let transactions: [Transaction]
 }
-
-#Preview {
-    TransactionListView()
-}

@@ -85,7 +85,3 @@ private extension TransactionSearchView {
         .padding()
     }
 }
-
-//#Preview {
-//    TransactionSearchView()
-//}

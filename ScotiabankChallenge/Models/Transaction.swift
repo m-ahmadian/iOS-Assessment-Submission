@@ -31,10 +31,8 @@ struct Transaction: Decodable, Identifiable {
     let merchantName: String
     let description: String?
     let amount: Amount
-    // Possible to make posted date a String and convert to date later
     let postedDate: Date
     let fromAccount: String
-    // Consider storing only last 4 characters of card number
     let fromCardNumber: String
     
     enum CodingKeys: String, CodingKey {

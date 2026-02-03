@@ -33,7 +33,3 @@ struct AmountView: View {
         }
     }
 }
-
-#Preview {
-    AmountView(value: 12.50, sign: .none)
-}

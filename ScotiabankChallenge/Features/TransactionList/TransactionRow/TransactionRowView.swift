@@ -38,7 +38,3 @@ struct TransactionRowView: View {
         transaction.transactionType == .debit ? .debit : .credit
     }
 }
-
-//#Preview {
-//    TransactionRowView()
-//}

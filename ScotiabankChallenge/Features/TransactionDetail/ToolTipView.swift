@@ -64,7 +64,3 @@ struct ToolTipView: View {
         .clipShape(RoundedRectangle(cornerRadius: .radius.large, style: .continuous))
     }
 }
-
-#Preview {
-    ToolTipView(collapsedText: "Collapsed Text", expandedText: "Expanded Text")
-}
