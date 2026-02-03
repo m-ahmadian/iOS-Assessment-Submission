@@ -14,11 +14,11 @@ struct TransactionSearchView: View {
     let onDone: () -> Void
     
     private enum Constants {
-        static let navigationTitle = "Search Results"
+        static let navigationTitle = "Search"
         static let searchPrompt = "Search Transactions"
         static let doneButtonTitle = "Done"
         static let magnifyingGlassName = "magnifyingglass"
-        static let noResultsMessage = "No transactions match your search."
+        static let noResultsMessage = "No results"
         static let noResultsSubtitle = "Try searching with a different merchant or description."
     }
     
@@ -36,6 +36,7 @@ struct TransactionSearchView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    .listStyle(.plain)
                 }
             }
             .navigationTitle(Constants.navigationTitle)
@@ -47,7 +48,9 @@ struct TransactionSearchView: View {
             )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(Constants.doneButtonTitle) {onDone() }
+                    Button(Constants.doneButtonTitle) {
+                        onDone()
+                    }
                 }
             }
         }
@@ -70,19 +73,12 @@ extension TransactionSearchView {
 // MARK: - Views
 extension TransactionSearchView {
     private var emptyStateView: some View {
-        VStack(spacing: 12) {
-            Image(systemName: Constants.magnifyingGlassName)
-                .font(.system(size: 36))
-                .foregroundStyle(.secondary)
-
-            Text(Constants.noResultsMessage)
-                .font(.headline)
-
-            Text(Constants.noResultsSubtitle)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
+        ContentUnavailableView(
+            Constants.noResultsMessage,
+            systemImage: Constants.magnifyingGlassName,
+            description: Text(Constants.noResultsSubtitle)
+        )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
     }
 }

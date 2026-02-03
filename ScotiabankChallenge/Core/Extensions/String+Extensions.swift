@@ -9,7 +9,7 @@ import Foundation
 
 extension String {
     // TODO: Improve naming
-    var last4Char: String {
+    var last4Characters: String {
         String(self.suffix(4))
     }
     

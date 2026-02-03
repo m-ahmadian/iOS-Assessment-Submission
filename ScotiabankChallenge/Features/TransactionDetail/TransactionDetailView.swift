@@ -14,7 +14,6 @@ struct TransactionDetailView: View {
     // TODO: Improve naming
     private enum Constants {
         static let transactinImageSize: CGFloat = 44
-        // Improve image
         static let transactionImageName = "success-icon"
         static let closeButtonTitle = "Close"
         static let navigationTitle = "Transaction Details"
@@ -70,8 +69,7 @@ struct TransactionDetailView: View {
                             .font(.body)
                             .foregroundStyle(.primary)
                         
-                        
-                        Text(String(format: "(%@)", transaction.fromCardNumber.last4Char))
+                        Text(String(format: "(%@)", transaction.fromCardNumber.last4Characters))
                             .font(.body)
                             .foregroundStyle(.secondary)
                     }
