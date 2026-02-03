@@ -11,7 +11,7 @@ protocol TransactionsRepositoryProtocol {
     func fetchTransactions() async throws -> [Transaction]
 }
 
-enum TransactionsRepositoryError: Error {
+enum TransactionsRepositoryError: Error, Equatable {
     case fileNotFound
     case decodingFailed
 }
@@ -19,14 +19,24 @@ enum TransactionsRepositoryError: Error {
 final class TransactionsRepository: TransactionsRepositoryProtocol {
     private let session: URLSession
     private let decoder: JSONDecoder
+    private let resourceURL: URL?
+    private let bundle: Bundle
     
-    init(session: URLSession = .shared, decoder: JSONDecoder = TransactionDateFormatter.shared.makeDecoder()) {
+    init(
+        session: URLSession = .shared,
+        decoder: JSONDecoder = TransactionDateFormatter.shared.makeDecoder(),
+        resourceURL: URL? = nil,
+        bundle: Bundle = .main
+    ) {
         self.session = session
         self.decoder = decoder
+        self.resourceURL = resourceURL
+        self.bundle = bundle
     }
     
     func fetchTransactions() async throws -> [Transaction] {
-        guard let url = Bundle.main.url(forResource: "transaction-list", withExtension: "json") else {
+        let url = resourceURL ?? bundle.url(forResource: "transaction-list", withExtension: "json")
+        guard let url else {
             throw TransactionsRepositoryError.fileNotFound
         }
         
@@ -35,7 +45,7 @@ final class TransactionsRepository: TransactionsRepositoryProtocol {
         do {
             let response = try decoder.decode(TransactionListResponse.self, from: data)
             return response.transactions.sorted { $0.postedDate > $1.postedDate }
-        } catch {
+        } catch is DecodingError {
             throw TransactionsRepositoryError.decodingFailed
         }
     }

@@ -60,6 +60,9 @@ A SwiftUI-based iOS application built as a transactions browsing experience, foc
 
 ## Testing
 
+- TransactionListViewModelTests
+- TransactionsRepositoryTests
+
 ---
 
 ## Project Structure
