@@ -30,7 +30,7 @@ struct ToolTipView: View {
                 .foregroundStyle(.secondary)
             
             VStack(alignment: .leading, spacing: .spacing.small) {
-                VStack(spacing: .spacing.medium) {
+                VStack(alignment: .leading, spacing: .spacing.medium) {
                     Text(collapsedText)
                     
                     if isExpanded {
@@ -42,19 +42,20 @@ struct ToolTipView: View {
                 .foregroundStyle(.primary)
                 
                 Button {
-                    isExpanded.toggle()
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        isExpanded.toggle()
+                    }
                 } label: {
                     Text(isExpanded ? Constants.collapseButtonTitle : Constants.expandButtonTitle)
                         .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.blue)
                 }
             }
-            
-            Spacer(minLength: .spacing.none)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.spacing.medium)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: .radius.large, style: .continuous))
-        .animation(.easeInOut(duration: 0.2), value: isExpanded)
     }
 }
 
