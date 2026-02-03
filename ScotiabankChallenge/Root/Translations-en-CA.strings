@@ -1,0 +1,37 @@
+"transaction.list.title" = "Transactions";
+"transaction.list.type_picker" = "Transaction Type";
+"transaction.list.load_error.title" = "Couldn't load transactions";
+"transaction.list.filter.menu.label" = "Filter transactions";
+"transaction.list.filter.menu.hint" = "Filters the list by transaction type";
+"transaction.list.search.button.label" = "Search transactions";
+"transaction.list.loading.label" = "Loading transactions";
+
+"transaction.search.title" = "Search";
+"transaction.search.prompt" = "Search Transactions";
+"transaction.search.done" = "Done";
+"transaction.search.empty.title" = "No results";
+"transaction.search.empty.subtitle" = "Try searching with a different merchant or description.";
+
+"transaction.detail.title" = "Transaction Details";
+"transaction.detail.close" = "Close";
+"transaction.detail.from" = "From";
+"transaction.detail.amount" = "Amount";
+"transaction.detail.type.debit" = "Debit transaction";
+"transaction.detail.type.credit" = "Credit transaction";
+"transaction.detail.processing.collapsed" = "Transactions are processed Monday to Friday (excluding holidays).";
+"transaction.detail.processing.expanded" = "Transactions made before 8:30 pm ET Monday to Friday (excluding holidays) will show up in your account the same day.";
+"transaction.detail.from.card_suffix" = "(%@)";
+
+"transaction.tooltip.collapse" = "Show less";
+"transaction.tooltip.expand" = "Show more";
+"transaction.tooltip.collapse.accessibility" = "Show less about processing times";
+"transaction.tooltip.expand.accessibility" = "Show more about processing times";
+"transaction.tooltip.toggle.hint" = "Toggles additional transaction processing details";
+
+"transaction.row.open_details.hint" = "Opens transaction details";
+"transaction.row.debit.prefix" = "Debit";
+"transaction.row.credit.prefix" = "Credit";
+
+"transaction.filter.all" = "All";
+"transaction.filter.debit" = "Debit";
+"transaction.filter.credit" = "Credit";

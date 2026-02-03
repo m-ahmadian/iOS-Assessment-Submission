@@ -18,9 +18,9 @@ struct ToolTipView: View {
     }
 
     private enum Labels {
-        static let collapseButtonTitle = "Show less"
-        static let expandButtonTitle = "Show more"
-        static let collapseAccessibilityLabel = "Show less about processing times"
+        static let collapseButtonTitle: String = .localize(.transactionTooltipCollapse)
+        static let expandButtonTitle: String = .localize(.transactionTooltipExpand)
+        static let collapseAccessibilityLabel: String = .localize(.transactionTooltipCollapseAccessibility)
         static let expandAccessibilityLabel = "Show more about processing times"
         static let toggleHint = "Toggles additional transaction processing details"
     }
