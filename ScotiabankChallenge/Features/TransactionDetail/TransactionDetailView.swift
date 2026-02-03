@@ -18,11 +18,6 @@ struct TransactionDetailView: View {
     private enum Layout {
         static let headerIconPointSize: CGFloat = 44
     }
-
-    private enum TooltipCopy {
-        static let collapsedText: String = String.localized(.transactionDetailProcessingCollapsed)
-        static let expandedText: String = String.localized(.transactionDetailProcessingExpanded)
-    }
     
     var body: some View {
         // Allow smaller screens to scroll when content doesn't fit.
@@ -31,8 +26,8 @@ struct TransactionDetailView: View {
                 header
                 detailsCard
                 ToolTipView(
-                    collapsedText: TooltipCopy.collapsedText,
-                    expandedText: TooltipCopy.expandedText
+                    collapsedText: .localized(.transactionDetailProcessingCollapsed),
+                    expandedText: .localized(.transactionDetailProcessingExpanded)
                 )
             }
             .padding(.spacing.large)
@@ -87,7 +82,7 @@ struct TransactionDetailView: View {
                     .font(.body)
                     .foregroundStyle(.primary)
                 
-                Text(String(format: String.localized(.transactionDetailFromCardSuffix), transaction.fromCardNumber.last4))
+                Text(String(format: .localized(.transactionDetailFromCardSuffix), transaction.fromCardNumber.last4))
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -107,7 +102,7 @@ struct TransactionDetailView: View {
     }
     
     private var closeButton: some View {
-        PrimaryButton(title: String.localized(.transactionDetailClose)) { dismiss() }
+        PrimaryButton(title: .localized(.transactionDetailClose)) { dismiss() }
             .padding(.spacing.large)
     }
 }
@@ -115,8 +110,8 @@ struct TransactionDetailView: View {
 extension TransactionType {
     fileprivate var headerTitle: String {
         switch self {
-        case .debit: String.localized(.transactionDetailTypeDebit)
-        case .credit: String.localized(.transactionDetailTypeCredit)
+        case .debit: .localized(.transactionDetailTypeDebit)
+        case .credit: .localized(.transactionDetailTypeCredit)
         }
     }
 

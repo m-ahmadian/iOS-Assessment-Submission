@@ -13,9 +13,9 @@ enum TransactionFilter: String, CaseIterable, Identifiable {
 
     var localizedLabel: String {
         switch self {
-        case .all: String.localized(.transactionFilterAll)
-        case .debit: String.localized(.transactionFilterDebit)
-        case .credit: String.localized(.transactionFilterCredit)
+        case .all: .localized(.transactionFilterAll)
+        case .debit: .localized(.transactionFilterDebit)
+        case .credit: .localized(.transactionFilterCredit)
         }
     }
 }
