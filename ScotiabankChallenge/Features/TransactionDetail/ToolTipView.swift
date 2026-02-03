@@ -17,14 +17,6 @@ struct ToolTipView: View {
         static let tipIcon = "buddy-tip-icon"
     }
 
-    private enum Labels {
-        static let collapseButtonTitle: String = .localize(.transactionTooltipCollapse)
-        static let expandButtonTitle: String = .localize(.transactionTooltipExpand)
-        static let collapseAccessibilityLabel: String = .localize(.transactionTooltipCollapseAccessibility)
-        static let expandAccessibilityLabel: String = .localize(.transactionTooltipExpandAccessibility)
-        static let toggleHint: String = .localize(.transactionTooltipToggleHint)
-    }
-
     private enum Layout {
         static let iconWidth: CGFloat = 36
         static let iconHeight: CGFloat = 24
@@ -56,12 +48,12 @@ struct ToolTipView: View {
                         isExpanded.toggle()
                     }
                 } label: {
-                    Text(isExpanded ? Labels.collapseButtonTitle : Labels.expandButtonTitle)
+                    Text(isExpanded ? .transactionTooltipCollapse : .transactionTooltipExpand)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.blue)
                 }
-                .accessibilityLabel(isExpanded ? Labels.collapseAccessibilityLabel : Labels.expandAccessibilityLabel)
-                .accessibilityHint(Labels.toggleHint)
+                .accessibilityLabel(Text(isExpanded ? .transactionTooltipCollapseAccessibility : .transactionTooltipExpandAccessibility))
+                .accessibilityHint(Text(.transactionTooltipToggleHint))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

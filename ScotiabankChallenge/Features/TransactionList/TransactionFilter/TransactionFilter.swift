@@ -9,14 +9,13 @@ import Foundation
 
 enum TransactionFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
-    
     case all, debit, credit
 
     var localizedLabel: String {
         switch self {
-        case .all: .localize(.transactionFilterAll)
-        case .debit: .localize(.transactionFilterDebit)
-        case .credit: .localize(.transactionFilterCredit)
+        case .all: String.localized(.transactionFilterAll)
+        case .debit: String.localized(.transactionFilterDebit)
+        case .credit: String.localized(.transactionFilterCredit)
         }
     }
 }

@@ -12,14 +12,6 @@ struct TransactionSearchView: View {
     @Binding var searchText: String
     @Binding var selectedTransaction: Transaction?
     let onDone: () -> Void
-    
-    private enum Labels {
-        static let navigationTitle: String = .localize(.transactionSearchTitle)
-        static let searchPrompt: String = .localize(.transactionSearchPrompt)
-        static let doneButtonTitle: String = .localize(.transactionSearchDone)
-        static let noResultsMessage: String = .localize(.transactionSearchEmptyTitle)
-        static let noResultsSubtitle: String = .localize(.transactionSearchEmptySubtitle)
-    }
 
     private enum Symbols {
         static let magnifyingGlass = "magnifyingglass"
@@ -43,17 +35,19 @@ struct TransactionSearchView: View {
                     .listStyle(.plain)
                 }
             }
-            .navigationTitle(Labels.navigationTitle)
+            .navigationTitle(String.localized(.transactionSearchTitle))
             .brandedNavigationBar()
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: Labels.searchPrompt
+                prompt: String.localized(.transactionSearchPrompt)
             )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(Labels.doneButtonTitle) {
+                    Button {
                         onDone()
+                    } label: {
+                        Text(.transactionSearchDone)
                     }
                 }
             }
@@ -78,9 +72,9 @@ extension TransactionSearchView {
 extension TransactionSearchView {
     private var emptyStateView: some View {
         ContentUnavailableView(
-            Labels.noResultsMessage,
+            String.localized(.transactionSearchEmptyTitle),
             systemImage: Symbols.magnifyingGlass,
-            description: Text(Labels.noResultsSubtitle)
+            description: Text(.transactionSearchEmptySubtitle)
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()

@@ -8,7 +8,7 @@
 import Foundation
 
 extension String {
-    static func localize(_ key: TranslationKey) -> String {
+    static func localized(_ key: TranslationKey) -> String {
         Bundle.main.localizedString(forKey: key.key, value: key.key, table: "Translations-en-CA")
     }
 }

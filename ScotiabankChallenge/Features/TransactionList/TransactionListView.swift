@@ -13,16 +13,6 @@ struct TransactionListView: View {
     @State private var filter: TransactionFilter = .all
     @State private var isSearchPresented = false
     @State private var searchText: String = ""
-    
-    private enum Labels {
-        static let navigationTitle: String = .localize(.transactionListTitle)
-        static let transactionTypePicker: String = .localize(.transactionListTypePicker)
-        static let loadErrorTitle: String = .localize(.transactionListLoadErrorTitle)
-        static let filterMenuLabel: String = .localize(.transactionListFilterMenuLabel)
-        static let filterMenuHint: String = .localize(.transactionListFilterMenuHint)
-        static let searchButtonLabel: String = .localize(.transactionListSearchButtonLabel)
-        static let loadingLabel: String = .localize(.transactionListLoadingLabel)
-    }
 
     private enum Symbols {
         static let magnifyingGlass = "magnifyingglass"
@@ -33,7 +23,7 @@ struct TransactionListView: View {
     var body: some View {
         NavigationStack {
             listView
-                .navigationTitle(Labels.navigationTitle)
+                .navigationTitle(String.localized(.transactionListTitle))
                 .brandedNavigationBar()
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) { filterMenu }
@@ -44,7 +34,7 @@ struct TransactionListView: View {
                         } label: {
                             Image(systemName: Symbols.magnifyingGlass)
                         }
-                        .accessibilityLabel(Labels.searchButtonLabel)
+                        .accessibilityLabel(Text(.transactionListSearchButtonLabel))
                     }
                 }
                 .navigationDestination(item: $selectedTransaction) { transaction in
@@ -74,7 +64,7 @@ struct TransactionListView: View {
 extension TransactionListView {
     private var filterMenu: some View {
         Menu {
-            Picker(Labels.transactionTypePicker, selection: $filter) {
+            Picker(String.localized(.transactionListTypePicker), selection: $filter) {
                 ForEach(TransactionFilter.allCases) { option in
                     Text(option.localizedLabel).tag(option)
                 }
@@ -87,16 +77,16 @@ extension TransactionListView {
             }
             .font(.subheadline.weight(.medium))
         }
-        .accessibilityLabel(Labels.filterMenuLabel)
+        .accessibilityLabel(Text(.transactionListFilterMenuLabel))
         .accessibilityValue(filter.localizedLabel)
-        .accessibilityHint(Labels.filterMenuHint)
+        .accessibilityHint(Text(.transactionListFilterMenuHint))
     }
     
     @ViewBuilder
     private var listView: some View {
         if viewModel.isLoading {
             ProgressView()
-                .accessibilityLabel(Labels.loadingLabel)
+                .accessibilityLabel(Text(.transactionListLoadingLabel))
         } else if let errorMessage = viewModel.errorMessage {
             loadErrorView(message: errorMessage)
         } else {
@@ -119,7 +109,7 @@ extension TransactionListView {
 
     private func loadErrorView(message: String) -> some View {
         ContentUnavailableView(
-            Labels.loadErrorTitle,
+            String.localized(.transactionListLoadErrorTitle),
             systemImage: Symbols.warningTriangle,
             description: Text(message)
         )

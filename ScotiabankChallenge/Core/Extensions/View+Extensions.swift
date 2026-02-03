@@ -56,3 +56,9 @@ extension View {
         modifier(PrimaryButtonStyle())
     }
 }
+
+extension Text {
+    init(_ key: TranslationKey) {
+        self.init(String.localized(key))
+    }
+}

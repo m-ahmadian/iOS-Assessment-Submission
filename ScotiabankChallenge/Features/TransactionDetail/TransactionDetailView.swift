@@ -15,18 +15,13 @@ struct TransactionDetailView: View {
         static let headerIcon = "success-icon"
     }
 
-    private enum Labels {
-        static let closeButtonTitle: String = .localize(.transactionDetailClose)
-        static let navigationTitle: String = .localize(.transactionDetailTitle)
-    }
-
     private enum Layout {
         static let headerIconPointSize: CGFloat = 44
     }
 
     private enum TooltipCopy {
-        static let collapsedText: String = .localize(.transactionDetailProcessingCollapsed)
-        static let expandedText: String = .localize(.transactionDetailProcessingExpanded)
+        static let collapsedText: String = String.localized(.transactionDetailProcessingCollapsed)
+        static let expandedText: String = String.localized(.transactionDetailProcessingExpanded)
     }
     
     var body: some View {
@@ -42,7 +37,7 @@ struct TransactionDetailView: View {
             }
             .padding(.spacing.large)
         }
-        .navigationTitle(Labels.navigationTitle)
+        .navigationTitle(String.localized(.transactionDetailTitle))
         .brandedNavigationBar()
         .safeAreaInset(edge: .bottom) {
             closeButton
@@ -83,7 +78,7 @@ struct TransactionDetailView: View {
 
     private var fromSection: some View {
         VStack(alignment: .leading, spacing: .spacing.small) {
-            Text(String.localize(.transactionDetailFrom))
+            Text(.transactionDetailFrom)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             
@@ -92,7 +87,7 @@ struct TransactionDetailView: View {
                     .font(.body)
                     .foregroundStyle(.primary)
                 
-                Text(String(format: String.localize(.transactionDetailFromCardSuffix), transaction.fromCardNumber.last4))
+                Text(String(format: String.localized(.transactionDetailFromCardSuffix), transaction.fromCardNumber.last4))
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -102,7 +97,7 @@ struct TransactionDetailView: View {
 
     private var amountSection: some View {
         VStack(alignment: .leading, spacing: .spacing.small) {
-            Text(String.localize(.transactionDetailAmount))
+            Text(.transactionDetailAmount)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             
@@ -112,7 +107,7 @@ struct TransactionDetailView: View {
     }
     
     private var closeButton: some View {
-        PrimaryButton(title: Labels.closeButtonTitle) { dismiss() }
+        PrimaryButton(title: String.localized(.transactionDetailClose)) { dismiss() }
             .padding(.spacing.large)
     }
 }
@@ -120,8 +115,8 @@ struct TransactionDetailView: View {
 extension TransactionType {
     fileprivate var headerTitle: String {
         switch self {
-        case .debit: .localize(.transactionDetailTypeDebit)
-        case .credit: .localize(.transactionDetailTypeCredit)
+        case .debit: String.localized(.transactionDetailTypeDebit)
+        case .credit: String.localized(.transactionDetailTypeCredit)
         }
     }
 
