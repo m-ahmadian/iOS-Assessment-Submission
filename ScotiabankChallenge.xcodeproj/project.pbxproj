@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E869B75A2F32489400EC1AAF /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = E869B7592F32489400EC1AAF /* README.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		E8E95CC22F2DC52B0073B6FE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E869B7592F32489400EC1AAF /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		E8E95CB42F2DC52A0073B6FE /* ScotiabankChallenge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScotiabankChallenge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8E95CC12F2DC52B0073B6FE /* ScotiabankChallengeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScotiabankChallengeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8E95CCB2F2DC52B0073B6FE /* ScotiabankChallengeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScotiabankChallengeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,6 +80,7 @@
 		E8E95CAB2F2DC52A0073B6FE = {
 			isa = PBXGroup;
 			children = (
+				E869B7592F32489400EC1AAF /* README.md */,
 				E8E95CB62F2DC52A0073B6FE /* ScotiabankChallenge */,
 				E8E95CC42F2DC52B0073B6FE /* ScotiabankChallengeTests */,
 				E8E95CCE2F2DC52B0073B6FE /* ScotiabankChallengeUITests */,
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E869B75A2F32489400EC1AAF /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
