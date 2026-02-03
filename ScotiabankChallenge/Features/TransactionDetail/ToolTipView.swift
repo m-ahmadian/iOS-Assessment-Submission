@@ -27,14 +27,19 @@ struct ToolTipView: View {
                 .foregroundStyle(.secondary)
             
             VStack(alignment: .leading, spacing: .spacing.small) {
-                Text(isExpanded ? (collapsedText + " " + expandedText) : collapsedText)
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
+                VStack(spacing: .spacing.extraSmall) {
+                    Text(collapsedText)
+                    
+                    if isExpanded {
+                        Text(expandedText)
+                            .transition(.opacity)
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.primary)
                 
                 Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        isExpanded.toggle()
-                    }
+                    isExpanded.toggle()
                 } label: {
                     Text(isExpanded ? Constants.showLessText : Constants.showMoreText)
                         .font(.subheadline.weight(.semibold))
@@ -45,12 +50,11 @@ struct ToolTipView: View {
         }
         .padding(.spacing.medium)
         .background(Color(.secondarySystemBackground))
-        // TODO: continuous
         .clipShape(RoundedRectangle(cornerRadius: .radius.large, style: .continuous))
-        
+        .animation(.easeInOut(duration: 0.2), value: isExpanded)
     }
 }
 
-//#Preview {
-//    ToolTipView()
-//}
+#Preview {
+    ToolTipView(collapsedText: "Collapsed Text", expandedText: "Expanded Text")
+}
