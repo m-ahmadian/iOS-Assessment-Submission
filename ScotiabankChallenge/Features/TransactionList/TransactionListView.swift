@@ -52,6 +52,9 @@ struct TransactionListView: View {
             }
 
         }
+        .onChange(of: isSearchPresented) { _, isPresented in
+            if !isPresented { clearSearch() }
+        }
     }
 }
 
@@ -150,6 +153,10 @@ extension TransactionListView {
             )
         }
         .sorted { $0.date > $1.date }
+    }
+    
+    private func clearSearch() {
+        searchText = ""
     }
 }
 
