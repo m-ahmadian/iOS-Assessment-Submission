@@ -82,8 +82,7 @@ struct TransactionDetailView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     
-                    AmountView(value: transaction.amount.value, currency: transaction.amount.currency)
-                        .font(.title3.weight(.semibold))
+                    AmountView(value: transaction.amount.value, sign: .none)
                 }
             }
             .padding(.spacing.medium)
