@@ -33,11 +33,14 @@ struct TransactionListView: View {
                 .navigationTitle(Labels.navigationTitle)
                 .brandedNavigationBar()
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) { filterMenu}
+                    ToolbarItem(placement: .topBarLeading) { filterMenu }
                     
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button { isSearchPresented = true }
-                        label: { Image(systemName: Symbols.magnifyingGlass) }
+                        Button {
+                            isSearchPresented = true
+                        } label: {
+                            Image(systemName: Symbols.magnifyingGlass)
+                        }
                     }
                 }
         }
@@ -45,9 +48,14 @@ struct TransactionListView: View {
             await viewModel.load()
         }
         .sheet(isPresented: $isSearchPresented) {
-            TransactionSearchView(transactions: filteredTransactions, searchText: $searchText) { transaction in
+            TransactionSearchView(
+                transactions: filteredTransactions,
+                searchText: $searchText
+            ) { transaction in
                 selectedTransaction = transaction
-            } onDone: { isSearchPresented = false }
+            } onDone: {
+                isSearchPresented = false
+            }
         }
         .onChange(of: isSearchPresented) { _, isPresented in
             if !isPresented { clearSearch() }
@@ -56,7 +64,8 @@ struct TransactionListView: View {
 }
 
 // MARK: - Views
-private extension TransactionListView {
+
+extension TransactionListView {
     private var filterMenu: some View {
         Menu {
             Picker(Labels.transactionTypePicker, selection: $filter) {
@@ -120,12 +129,13 @@ private extension TransactionListView {
                 .fill(Color.black)
                 .frame(height: 1)
         }
-        .listRowInsets(EdgeInsets()) // Removes default padding around the header
+        .listRowInsets(EdgeInsets())  // Removes default padding around the header
         .background(Color(uiColor: .systemBackground))
     }
 }
 
 // MARK: - Helpers
+
 extension TransactionListView {
     private var filteredTransactions: [Transaction] {
         // Apply type filter first, then refine using the search query.
@@ -133,7 +143,7 @@ extension TransactionListView {
             switch filter {
             case .all: viewModel.transactions
             case .debit: viewModel.transactions.filter { $0.transactionType == .debit }
-            case .credit: viewModel.transactions.filter { $0.transactionType == .credit}
+            case .credit: viewModel.transactions.filter { $0.transactionType == .credit }
             }
         }()
         

@@ -27,7 +27,9 @@ struct PrimaryButtonStyle: ViewModifier {
             .padding(.vertical, .spacing.large)
             .background(Color.accentColor.opacity(0.9))
             .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.large, style: .continuous))
+            .clipShape(
+                RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
+            )
     }
 }
 

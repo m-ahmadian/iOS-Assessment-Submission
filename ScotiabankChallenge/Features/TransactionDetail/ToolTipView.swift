@@ -61,6 +61,8 @@ struct ToolTipView: View {
         }
         .padding(.spacing.medium)
         .background(Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: .radius.large, style: .continuous))
+        .clipShape(
+            RoundedRectangle(cornerRadius: .radius.large, style: .continuous)
+        )
     }
 }

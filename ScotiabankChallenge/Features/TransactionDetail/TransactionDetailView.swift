@@ -114,15 +114,15 @@ struct TransactionDetailView: View {
     }
 }
 
-private extension TransactionType {
-    var headerTitle: String {
+extension TransactionType {
+    fileprivate var headerTitle: String {
         switch self {
         case .debit: "Debit transaction"
         case .credit: "Credit transaction"
         }
     }
-    
-    var headerTintColor: Color {
+
+    fileprivate var headerTintColor: Color {
         switch self {
         case .debit: Color.TransactionTypePalette.debit
         case .credit: Color.TransactionTypePalette.credit

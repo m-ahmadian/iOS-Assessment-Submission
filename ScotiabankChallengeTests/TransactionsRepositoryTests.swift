@@ -32,8 +32,8 @@ struct TransactionsRepositoryTests {
 }
 
 // MARK: - Helpers
-private extension TransactionsRepositoryTests {
-    static let mockTransactionsJSON: String = """
+extension TransactionsRepositoryTests {
+    fileprivate static let mockTransactionsJSON: String = """
         {
           "transactions": [
             {
@@ -64,9 +64,11 @@ private enum TestHelpers {
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let fileURL = directory.appendingPathComponent("transaction-list.json")
+        
         guard let data = json.data(using: .utf8) else {
             throw CocoaError(.fileWriteUnknown)
         }
+        
         try data.write(to: fileURL)
         return fileURL
     }
