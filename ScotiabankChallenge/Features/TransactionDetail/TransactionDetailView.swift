@@ -66,35 +66,45 @@ struct TransactionDetailView: View {
     
     private var detailsCard: some View {
         VStack(alignment: .leading, spacing: .spacing.medium) {
-            VStack(alignment: .leading, spacing: .spacing.large) {
-                VStack(alignment: .leading, spacing: .spacing.small) {
-                    Text("From")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    
-                    HStack(spacing: .spacing.extraSmall) {
-                        Text(transaction.fromAccount)
-                            .font(.body)
-                            .foregroundStyle(.primary)
-                        
-                        Text(String(format: "(%@)", transaction.fromCardNumber.last4))
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+            detailsCardContent
+        }
+    }
+
+    private var detailsCardContent: some View {
+        VStack(alignment: .leading, spacing: .spacing.large) {
+            fromSection
+            Divider()
+            amountSection
+        }
+        .padding(.spacing.medium)
+        .background(Color(.systemBackground))
+    }
+
+    private var fromSection: some View {
+        VStack(alignment: .leading, spacing: .spacing.small) {
+            Text("From")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            
+            HStack(spacing: .spacing.extraSmall) {
+                Text(transaction.fromAccount)
+                    .font(.body)
+                    .foregroundStyle(.primary)
                 
-                Divider()
-                
-                VStack(alignment: .leading, spacing: .spacing.small) {
-                    Text("Amount")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    
-                    AmountView(value: transaction.amount.value, sign: .none)
-                }
+                Text(String(format: "(%@)", transaction.fromCardNumber.last4))
+                    .font(.body)
+                    .foregroundStyle(.secondary)
             }
-            .padding(.spacing.medium)
-            .background(Color(.systemBackground))
+        }
+    }
+
+    private var amountSection: some View {
+        VStack(alignment: .leading, spacing: .spacing.small) {
+            Text("Amount")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            
+            AmountView(value: transaction.amount.value, sign: .none)
         }
     }
     

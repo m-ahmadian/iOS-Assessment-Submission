@@ -33,16 +33,11 @@ struct TransactionListView: View {
                 .navigationTitle(Labels.navigationTitle)
                 .brandedNavigationBar()
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        filterMenu
-                    }
+                    ToolbarItem(placement: .topBarLeading) { filterMenu}
                     
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            isSearchPresented = true
-                        } label: {
-                            Image(systemName: Symbols.magnifyingGlass)
-                        }
+                        Button { isSearchPresented = true }
+                        label: { Image(systemName: Symbols.magnifyingGlass) }
                     }
                 }
         }
@@ -52,10 +47,7 @@ struct TransactionListView: View {
         .sheet(isPresented: $isSearchPresented) {
             TransactionSearchView(transactions: filteredTransactions, searchText: $searchText) { transaction in
                 selectedTransaction = transaction
-            } onDone: {
-                isSearchPresented = false
-            }
-
+            } onDone: { isSearchPresented = false }
         }
         .onChange(of: isSearchPresented) { _, isPresented in
             if !isPresented { clearSearch() }
@@ -87,11 +79,7 @@ private extension TransactionListView {
         if viewModel.isLoading {
             ProgressView()
         } else if let errorMessage = viewModel.errorMessage {
-            ContentUnavailableView(
-                Labels.loadErrorTitle,
-                systemImage: Symbols.warningTriangle,
-                description: Text(errorMessage)
-            )
+            loadErrorView(message: errorMessage)
         } else {
             List(groupedTransactions) { group in
                 Section {
@@ -108,6 +96,14 @@ private extension TransactionListView {
             }
             .listStyle(.plain)
         }
+    }
+
+    private func loadErrorView(message: String) -> some View {
+        ContentUnavailableView(
+            Labels.loadErrorTitle,
+            systemImage: Symbols.warningTriangle,
+            description: Text(message)
+        )
     }
     
     private func dateHeader(for date: Date) -> some View {
