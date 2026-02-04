@@ -82,7 +82,9 @@ Feature-based organization:
 - Remote API integration
 - Pagination & infinite scrolling
 - Multi-currency support with formatter caching
-- Snapshot & UI tests
+- UI tests (XCUITest) and snapshot tests
+- DI library adoption (e.g., Factory by Michael Long)
+- Broader protocol abstractions for modularity and testing
 - Accessibility improvements
 - Error & empty-state enhancements
 
