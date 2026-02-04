@@ -29,6 +29,15 @@ struct TransactionsRepositoryTests {
             _ = try await repository.fetchTransactions()
         }
     }
+
+    @Test func fetchTransactions_throwsDecodingFailed_whenJSONInvalid() async throws {
+        let fileURL = try TestHelpers.writeTemporaryJSON(TransactionsRepositoryTests.invalidTransactionsJSON)
+        let repository = TransactionsRepository(resourceURL: fileURL)
+
+        await #expect(throws: TransactionsRepositoryError.decodingFailed) {
+            _ = try await repository.fetchTransactions()
+        }
+    }
 }
 
 // MARK: - Helpers
@@ -56,6 +65,10 @@ extension TransactionsRepositoryTests {
             }
           ]
         }
+        """
+
+    fileprivate static let invalidTransactionsJSON: String = """
+        { "not_transactions": [] }
         """
 }
 private enum TestHelpers {

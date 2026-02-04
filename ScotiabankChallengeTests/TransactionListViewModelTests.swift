@@ -26,8 +26,9 @@ struct TransactionListViewModelTests {
         
         await viewModel.load()
         
-        #expect(viewModel.transactions.count == 1)
-        #expect(viewModel.transactions.first?.merchantName == "Test")
+        #expect(viewModel.transactionGroups.count == 1)
+        #expect(viewModel.transactionGroups.first?.transactions.count == 1)
+        #expect(viewModel.transactionGroups.first?.transactions.first?.merchantName == "Test")
         #expect(viewModel.isLoading == false)
     }
     
@@ -38,7 +39,8 @@ struct TransactionListViewModelTests {
         
         await viewModel.load()
         
-        #expect(viewModel.transactions.isEmpty)
+        #expect(viewModel.transactionGroups.isEmpty)
+        #expect(viewModel.errorMessage != nil)
         #expect(viewModel.isLoading == false)
     }
 }
